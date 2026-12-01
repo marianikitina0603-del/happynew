@@ -1,0 +1,46 @@
+{
+  "id": "auka",
+  "version": "1.4",
+  "entry": "module.js",
+  "stylesheet": "module.css",
+  "demo": "demo.html",
+  "rewardId": "route",
+  "tasks": [
+    "auka-01",
+    "auka-02",
+    "auka-03",
+    "auka-04",
+    "auka-05"
+  ],
+  "actions": [
+    "edge01",
+    "edge02",
+    "edge03",
+    "edge04",
+    "edge05"
+  ],
+  "assets": [
+    "assets/bg/auka_room.webp",
+    "assets/characters/auka_idle.webp",
+    "assets/characters/auka_peek.webp",
+    "assets/characters/auka_hint.webp",
+    "assets/characters/auka_proud.webp",
+    "assets/props/auka_diorama.webp",
+    "assets/props/auka_bridge.webp",
+    "assets/props/auka_marker.webp",
+    "assets/props/auka_sign.webp",
+    "assets/props/auka_lantern.webp"
+  ],
+  "demoDependencies": [
+    "modules/auka/demo.js",
+    "modules/auka/demo-host.js",
+    "modules/auka/demo-lesson.json",
+    "js/tasks.js",
+    "data/actions.json",
+    "data/lesson.schema.json"
+  ],
+  "tests": [
+    "modules/auka/tests.mjs",
+    "modules/auka/TESTS.md"
+  ]
+}

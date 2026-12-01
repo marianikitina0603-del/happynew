@@ -1,0 +1,140 @@
+
+> test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: schema, canonical hash, fixed 25, all demonstration keys
+ok 1 - schema, canonical hash, fixed 25, all demonstration keys
+  ---
+  duration_ms: 28.960281
+  type: 'test'
+  ...
+# Subtest: тип integer
+ok 2 - тип integer
+  ---
+  duration_ms: 8.042807
+  type: 'test'
+  ...
+# Subtest: тип rational
+ok 3 - тип rational
+  ---
+  duration_ms: 7.208894
+  type: 'test'
+  ...
+# Subtest: тип decimal
+ok 4 - тип decimal
+  ---
+  duration_ms: 6.989133
+  type: 'test'
+  ...
+# Subtest: тип unorderedSet
+ok 5 - тип unorderedSet
+  ---
+  duration_ms: 9.380858
+  type: 'test'
+  ...
+# Subtest: тип singleChoice
+ok 6 - тип singleChoice
+  ---
+  duration_ms: 7.476386
+  type: 'test'
+  ...
+# Subtest: тип multiChoice
+ok 7 - тип multiChoice
+  ---
+  duration_ms: 7.282634
+  type: 'test'
+  ...
+# Subtest: тип sequence
+ok 8 - тип sequence
+  ---
+  duration_ms: 7.912441
+  type: 'test'
+  ...
+# Subtest: тип matching
+ok 9 - тип matching
+  ---
+  duration_ms: 8.298871
+  type: 'test'
+  ...
+# Subtest: тип expressionWhitelist
+ok 10 - тип expressionWhitelist
+  ---
+  duration_ms: 8.45067
+  type: 'test'
+  ...
+# Subtest: тип teacherReview
+ok 11 - тип teacherReview
+  ---
+  duration_ms: 8.079732
+  type: 'test'
+  ...
+# Subtest: семантика: эквивалентные дубли, пустой набор, неизвестные ID, неполные пары, rubric
+ok 12 - семантика: эквивалентные дубли, пустой набор, неизвестные ID, неполные пары, rubric
+  ---
+  duration_ms: 24.208151
+  type: 'test'
+  ...
+# Subtest: маршрут 25 + неверный payload для каждого поля + повтор + 5 документов + 4 осмотра
+ok 13 - маршрут 25 + неверный payload для каждого поля + повтор + 5 документов + 4 осмотра
+  ---
+  duration_ms: 333.937723
+  type: 'test'
+  ...
+# Subtest: reload solved before commit and last commit
+ok 14 - reload solved before commit and last commit
+  ---
+  duration_ms: 52.491576
+  type: 'test'
+  ...
+# Subtest: repair edge02 with later commits; only route check removed
+ok 15 - repair edge02 with later commits; only route check removed
+  ---
+  duration_ms: 228.080864
+  type: 'test'
+  ...
+# Subtest: derived routeLights recalculated; Bayun damage preserves all four checks
+ok 16 - derived routeLights recalculated; Bayun damage preserves all four checks
+  ---
+  duration_ms: 216.436415
+  type: 'test'
+  ...
+# Subtest: lost confirmation can restore valid payload without gesture
+ok 17 - lost confirmation can restore valid payload without gesture
+  ---
+  duration_ms: 211.837714
+  type: 'test'
+  ...
+# Subtest: session isolation, import new UUID, reject wrong hash/revision, replace confirm, write failure
+ok 18 - session isolation, import new UUID, reject wrong hash/revision, replace confirm, write failure
+  ---
+  duration_ms: 22.313653
+  type: 'test'
+  ...
+# Subtest: teacher: PIN, pending reload, import repeat, recover unchanged, return to revision
+ok 19 - teacher: PIN, pending reload, import repeat, recover unchanged, return to revision
+  ---
+  duration_ms: 53.760266
+  type: 'test'
+  ...
+# Subtest: dev bank cannot import into preview; stale module scope and arbitrary patches denied
+ok 20 - dev bank cannot import into preview; stale module scope and arbitrary patches denied
+  ---
+  duration_ms: 18.128094
+  type: 'test'
+  ...
+# Subtest: only approved scene patches; affected inspection invalidates independently
+ok 21 - only approved scene patches; affected inspection invalidates independently
+  ---
+  duration_ms: 261.501689
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1603.790475

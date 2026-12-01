@@ -41,6 +41,9 @@
   ],
   "tests": [
     "modules/auka/tests.mjs",
+    "modules/auka/tests-core.mjs",
+    "modules/auka/tests-host.mjs",
+    "modules/auka/browser-test.py",
     "modules/auka/TESTS.md"
   ]
 }

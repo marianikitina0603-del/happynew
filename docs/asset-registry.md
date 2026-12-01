@@ -1,0 +1,120 @@
+# Реестр графических ресурсов v1.4
+
+Дата: 2026-12-01. Все файлы пока отсутствуют; ни один не утверждён. 74 ресурса с самостоятельными промптами и 6 производных слоёв звезды. Повторное использование не создаёт новые файлы. Статусы: к эталону → кандидат → утверждён → экспортирован → проверен; остальные заблокированы до проверки прототипа. Размеры ниже — цели, не фактические. Фактические размеры, байты, alpha, SHA-256, версия/ссылка на исходник, дата утверждения и привязка заполняются после изготовления. Источник: [спецификация](specification-v1.4.txt).
+
+## Канцелярия (v1.4, стр. 10–12)
+
+| Путь | Цель | Alpha | Статус | Факт / утверждение |
+|---|---|---|---|---|
+| `assets/bg/bayun_room.webp` | 1920×1080 | не требуется | к эталону | — |
+| `assets/characters/bayun_idle.webp` | 1024×1024 | да | к эталону | — |
+| `assets/characters/bayun_sleep.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/bayun_hint.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/bayun_proud.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/bayun_paper.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/bayun_stamp.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/bayun_seal.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/bayun_folder.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/bayun_bowl.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/bayun_wreath.webp` | 1024×1024 | да | заблокирован | — |
+
+## Аука (стр. 16–18)
+
+| Путь | Цель | Alpha | Статус | Факт / утверждение |
+|---|---|---|---|---|
+| `assets/bg/auka_room.webp` | 1920×1080 | не требуется | заблокирован | — |
+| `assets/characters/auka_idle.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/auka_peek.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/auka_hint.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/auka_proud.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/auka_diorama.webp` | 16:9 | да | заблокирован | — |
+| `assets/props/auka_sign.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/auka_lantern.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/auka_bridge.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/auka_garland.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/auka_marker.webp` | 1024×1024 | да | заблокирован | — |
+
+## Соловей (стр. 22–25)
+
+| Путь | Цель | Alpha | Статус | Факт / утверждение |
+|---|---|---|---|---|
+| `assets/bg/solovey_room.webp` | 1920×1080 | не требуется | заблокирован | — |
+| `assets/characters/solovey_idle.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/solovey_boast.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/solovey_test.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/solovey_proud.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_frame.webp` | 16:9 | да | заблокирован | — |
+| `assets/props/solovey_trumpet.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_smallbells.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_bigbell.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_drum.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_resonator.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_lever.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_hat.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/solovey_bells_decor.webp` | 1024×1024 | да | заблокирован | — |
+
+## Жар-птица (стр. 29–30)
+
+| Путь | Цель | Alpha | Статус | Факт / утверждение |
+|---|---|---|---|---|
+| `assets/bg/firebird_room.webp` | 1920×1080 | не требуется | заблокирован | — |
+| `assets/characters/firebird_idle.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/firebird_wing.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/firebird_hint.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/firebird_proud.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/firebird_star_master.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/firebird_certificate.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/firebird_lamp_decor.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/fx/firebird_star_glow.webp` | 1024×1024 | да | заблокирован | — |
+
+## Кощей (стр. 34–37)
+
+| Путь | Цель | Alpha | Статус | Факт / утверждение |
+|---|---|---|---|---|
+| `assets/bg/koschei_room.webp` | 1920×1080 | не требуется | заблокирован | — |
+| `assets/characters/koschei_idle.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/koschei_suspicious.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/koschei_count.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/koschei_gift.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/koschei_chest_closed.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/koschei_chest_open.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/koschei_case.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/gift_apple.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/gift_mirror.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/gift_tablecloth.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/gift_boots.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/gift_yarn.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/gift_sourcream.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/koschei_gifts_decor.webp` | 1024×1024 | да | заблокирован | — |
+
+## Общие и финал (раздел «Общая графика»)
+
+| Путь | Цель | Alpha | Статус | Факт / утверждение |
+|---|---|---|---|---|
+| `assets/bg/intro_hut.webp` | 1920×1080 | не требуется | заблокирован | — |
+| `assets/bg/hut_plan.webp` | 1920×1080 | не требуется | заблокирован | — |
+| `assets/bg/final_clearing.webp` | 1920×1080 | не требуется | заблокирован | — |
+| `assets/characters/yaga_vacation.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/magic_mirror.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/letter.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/final_lantern.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/final_music_base.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/hut_key.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/rulebook.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/personal_stamp.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/blank_sign.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/props/hut_small_tree.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/fx/lantern_glow.webp` | 1024×1024 | да | заблокирован | — |
+
+## Производные слои звезды (стр. 30)
+
+| Путь | Цель | Alpha | Статус | Факт / утверждение |
+|---|---|---|---|---|
+| `assets/props/firebird/center.webp` | из мастера, без растяжения | да | заблокирован | — |
+| `assets/props/firebird/ray01.webp` | из мастера, без растяжения | да | заблокирован | — |
+| `assets/props/firebird/ray02.webp` | из мастера, без растяжения | да | заблокирован | — |
+| `assets/props/firebird/ray03.webp` | из мастера, без растяжения | да | заблокирован | — |
+| `assets/props/firebird/ray04.webp` | из мастера, без растяжения | да | заблокирован | — |
+| `assets/props/firebird/ray05.webp` | из мастера, без растяжения | да | заблокирован | — |
+
+Мастер: `assets/props/firebird_star_master.webp`. Не генерировать лучи отдельно; зафиксировать маски, bounding boxes и anchors; проверить пиксельное совпадение суммы слоёв с мастером, использовать тот же мастер в финале. Состояния сундука, героев и прочих слоёв сохраняют масштаб, ракурс и привязку. Текст, сетки, эффекты состояния и маршруты — HTML/SVG/CSS. Аудио хранится в assets/audio/ при необходимости; оригинальная музыка допускается на Web Audio. Исходники отдельно от экспортов.

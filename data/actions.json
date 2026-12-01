@@ -1,0 +1,762 @@
+{
+  "schemaVersion": 1,
+  "actions": [
+    {
+      "taskId": "bayun-01",
+      "actionId": "doc01",
+      "roomId": "bayun",
+      "expectedPayload": {
+        "documentId": "NG-01",
+        "fieldId": "field01",
+        "stampId": "registered"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "const": "NG-01"
+          },
+          "fieldId": {
+            "const": "field01"
+          },
+          "stampId": {
+            "const": "registered"
+          }
+        },
+        "required": [
+          "documentId",
+          "fieldId",
+          "stampId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "bayun-02",
+      "actionId": "doc02",
+      "roomId": "bayun",
+      "expectedPayload": {
+        "documentId": "NG-02",
+        "fieldId": "field02",
+        "stampId": "verified"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "const": "NG-02"
+          },
+          "fieldId": {
+            "const": "field02"
+          },
+          "stampId": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "documentId",
+          "fieldId",
+          "stampId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "bayun-03",
+      "actionId": "doc03",
+      "roomId": "bayun",
+      "expectedPayload": {
+        "documentId": "NG-03",
+        "fieldId": "field03",
+        "stampId": "agreed"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "const": "NG-03"
+          },
+          "fieldId": {
+            "const": "field03"
+          },
+          "stampId": {
+            "const": "agreed"
+          }
+        },
+        "required": [
+          "documentId",
+          "fieldId",
+          "stampId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "bayun-04",
+      "actionId": "doc04",
+      "roomId": "bayun",
+      "expectedPayload": {
+        "documentId": "NG-04",
+        "fieldId": "field04",
+        "stampId": "recorded"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "const": "NG-04"
+          },
+          "fieldId": {
+            "const": "field04"
+          },
+          "stampId": {
+            "const": "recorded"
+          }
+        },
+        "required": [
+          "documentId",
+          "fieldId",
+          "stampId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "bayun-05",
+      "actionId": "doc05",
+      "roomId": "bayun",
+      "expectedPayload": {
+        "documentId": "NG-05",
+        "fieldId": "field05",
+        "stampId": "permitted"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "const": "NG-05"
+          },
+          "fieldId": {
+            "const": "field05"
+          },
+          "stampId": {
+            "const": "permitted"
+          }
+        },
+        "required": [
+          "documentId",
+          "fieldId",
+          "stampId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "auka-01",
+      "actionId": "edge01",
+      "roomId": "auka",
+      "expectedPayload": {
+        "from": "P0",
+        "to": "P1",
+        "signId": "sign01",
+        "lightId": "light01"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "const": "P0"
+          },
+          "to": {
+            "const": "P1"
+          },
+          "signId": {
+            "const": "sign01"
+          },
+          "lightId": {
+            "const": "light01"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "signId",
+          "lightId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "auka-02",
+      "actionId": "edge02",
+      "roomId": "auka",
+      "expectedPayload": {
+        "from": "P1",
+        "to": "P2",
+        "signId": "sign02",
+        "lightId": "light02"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "const": "P1"
+          },
+          "to": {
+            "const": "P2"
+          },
+          "signId": {
+            "const": "sign02"
+          },
+          "lightId": {
+            "const": "light02"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "signId",
+          "lightId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "auka-03",
+      "actionId": "edge03",
+      "roomId": "auka",
+      "expectedPayload": {
+        "from": "P2",
+        "to": "P3",
+        "signId": "sign03",
+        "lightId": "light03"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "const": "P2"
+          },
+          "to": {
+            "const": "P3"
+          },
+          "signId": {
+            "const": "sign03"
+          },
+          "lightId": {
+            "const": "light03"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "signId",
+          "lightId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "auka-04",
+      "actionId": "edge04",
+      "roomId": "auka",
+      "expectedPayload": {
+        "from": "P3",
+        "to": "P4",
+        "signId": "sign04",
+        "lightId": "light04"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "const": "P3"
+          },
+          "to": {
+            "const": "P4"
+          },
+          "signId": {
+            "const": "sign04"
+          },
+          "lightId": {
+            "const": "light04"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "signId",
+          "lightId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "auka-05",
+      "actionId": "edge05",
+      "roomId": "auka",
+      "expectedPayload": {
+        "from": "P4",
+        "to": "P5",
+        "signId": "sign05",
+        "lightId": "light05"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "const": "P4"
+          },
+          "to": {
+            "const": "P5"
+          },
+          "signId": {
+            "const": "sign05"
+          },
+          "lightId": {
+            "const": "light05"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "signId",
+          "lightId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "solovey-01",
+      "actionId": "channel01",
+      "roomId": "solovey",
+      "expectedPayload": {
+        "channelId": "trumpet",
+        "settingId": "melody",
+        "on": true
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "const": "trumpet"
+          },
+          "settingId": {
+            "const": "melody"
+          },
+          "on": {
+            "const": true
+          }
+        },
+        "required": [
+          "channelId",
+          "settingId",
+          "on"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "solovey-02",
+      "actionId": "channel02",
+      "roomId": "solovey",
+      "expectedPayload": {
+        "channelId": "smallbells",
+        "settingId": "highNotes",
+        "on": true
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "const": "smallbells"
+          },
+          "settingId": {
+            "const": "highNotes"
+          },
+          "on": {
+            "const": true
+          }
+        },
+        "required": [
+          "channelId",
+          "settingId",
+          "on"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "solovey-03",
+      "actionId": "channel03",
+      "roomId": "solovey",
+      "expectedPayload": {
+        "channelId": "bigbell",
+        "settingId": "accent",
+        "on": true
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "const": "bigbell"
+          },
+          "settingId": {
+            "const": "accent"
+          },
+          "on": {
+            "const": true
+          }
+        },
+        "required": [
+          "channelId",
+          "settingId",
+          "on"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "solovey-04",
+      "actionId": "channel04",
+      "roomId": "solovey",
+      "expectedPayload": {
+        "channelId": "drum",
+        "settingId": "rhythm",
+        "on": true
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "const": "drum"
+          },
+          "settingId": {
+            "const": "rhythm"
+          },
+          "on": {
+            "const": true
+          }
+        },
+        "required": [
+          "channelId",
+          "settingId",
+          "on"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "solovey-05",
+      "actionId": "channel05",
+      "roomId": "solovey",
+      "expectedPayload": {
+        "channelId": "resonator",
+        "settingId": "harmony",
+        "on": true
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "const": "resonator"
+          },
+          "settingId": {
+            "const": "harmony"
+          },
+          "on": {
+            "const": true
+          }
+        },
+        "required": [
+          "channelId",
+          "settingId",
+          "on"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "firebird-01",
+      "actionId": "ray01",
+      "roomId": "firebird",
+      "expectedPayload": {
+        "rayId": "ray01",
+        "targetId": "slot01"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "rayId": {
+            "const": "ray01"
+          },
+          "targetId": {
+            "const": "slot01"
+          }
+        },
+        "required": [
+          "rayId",
+          "targetId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "firebird-02",
+      "actionId": "ray02",
+      "roomId": "firebird",
+      "expectedPayload": {
+        "rayId": "ray02",
+        "targetId": "slot02"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "rayId": {
+            "const": "ray02"
+          },
+          "targetId": {
+            "const": "slot02"
+          }
+        },
+        "required": [
+          "rayId",
+          "targetId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "firebird-03",
+      "actionId": "ray03",
+      "roomId": "firebird",
+      "expectedPayload": {
+        "rayId": "ray03",
+        "targetId": "slot03"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "rayId": {
+            "const": "ray03"
+          },
+          "targetId": {
+            "const": "slot03"
+          }
+        },
+        "required": [
+          "rayId",
+          "targetId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "firebird-04",
+      "actionId": "ray04",
+      "roomId": "firebird",
+      "expectedPayload": {
+        "rayId": "ray04",
+        "targetId": "slot04"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "rayId": {
+            "const": "ray04"
+          },
+          "targetId": {
+            "const": "slot04"
+          }
+        },
+        "required": [
+          "rayId",
+          "targetId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "firebird-05",
+      "actionId": "ray05",
+      "roomId": "firebird",
+      "expectedPayload": {
+        "rayId": "ray05",
+        "targetId": "slot05"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "rayId": {
+            "const": "ray05"
+          },
+          "targetId": {
+            "const": "slot05"
+          }
+        },
+        "required": [
+          "rayId",
+          "targetId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "koschei-01",
+      "actionId": "case01",
+      "roomId": "koschei",
+      "expectedPayload": {
+        "chestId": "chest01",
+        "giftId": "gift_apple",
+        "caseId": "case01"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "chestId": {
+            "const": "chest01"
+          },
+          "giftId": {
+            "const": "gift_apple"
+          },
+          "caseId": {
+            "const": "case01"
+          }
+        },
+        "required": [
+          "chestId",
+          "giftId",
+          "caseId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "koschei-02",
+      "actionId": "case02",
+      "roomId": "koschei",
+      "expectedPayload": {
+        "chestId": "chest02",
+        "giftId": "gift_mirror",
+        "caseId": "case02"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "chestId": {
+            "const": "chest02"
+          },
+          "giftId": {
+            "const": "gift_mirror"
+          },
+          "caseId": {
+            "const": "case02"
+          }
+        },
+        "required": [
+          "chestId",
+          "giftId",
+          "caseId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "koschei-03",
+      "actionId": "case03",
+      "roomId": "koschei",
+      "expectedPayload": {
+        "chestId": "chest03",
+        "giftId": "gift_tablecloth",
+        "caseId": "case03"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "chestId": {
+            "const": "chest03"
+          },
+          "giftId": {
+            "const": "gift_tablecloth"
+          },
+          "caseId": {
+            "const": "case03"
+          }
+        },
+        "required": [
+          "chestId",
+          "giftId",
+          "caseId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "koschei-04",
+      "actionId": "case04",
+      "roomId": "koschei",
+      "expectedPayload": {
+        "chestId": "chest04",
+        "giftId": "gift_boots",
+        "caseId": "case04"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "chestId": {
+            "const": "chest04"
+          },
+          "giftId": {
+            "const": "gift_boots"
+          },
+          "caseId": {
+            "const": "case04"
+          }
+        },
+        "required": [
+          "chestId",
+          "giftId",
+          "caseId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "taskId": "koschei-05",
+      "actionId": "case05",
+      "roomId": "koschei",
+      "expectedPayload": {
+        "chestId": "chest05",
+        "giftId": "gift_yarn",
+        "caseId": "case05"
+      },
+      "payloadSchema": {
+        "type": "object",
+        "properties": {
+          "chestId": {
+            "const": "chest05"
+          },
+          "giftId": {
+            "const": "gift_yarn"
+          },
+          "caseId": {
+            "const": "case05"
+          }
+        },
+        "required": [
+          "chestId",
+          "giftId",
+          "caseId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "signLabels": {
+    "sign01": "К поляне",
+    "sign02": "Ельник",
+    "sign03": "Мостик",
+    "sign04": "К ёлке",
+    "sign05": "Вход"
+  }
+}

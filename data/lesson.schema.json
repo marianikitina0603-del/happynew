@@ -1,0 +1,1605 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/yaga/lesson.schema.json",
+  "title": "Yaga lesson schema v1",
+  "description": "Structural contract. Host must also run semantic checks in normative contract v1.4.",
+  "type": "object",
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "lessonRevision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grade": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 11
+        }
+      ]
+    },
+    "topic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "locations": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "bayun"
+            },
+            "tasks": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "bayun-01"
+                        },
+                        "actionId": {
+                          "const": "doc01"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "bayun-02"
+                        },
+                        "actionId": {
+                          "const": "doc02"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "bayun-03"
+                        },
+                        "actionId": {
+                          "const": "doc03"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "bayun-04"
+                        },
+                        "actionId": {
+                          "const": "doc04"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "bayun-05"
+                        },
+                        "actionId": {
+                          "const": "doc05"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 5,
+              "maxItems": 5
+            }
+          },
+          "required": [
+            "id",
+            "tasks"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "auka"
+            },
+            "tasks": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "auka-01"
+                        },
+                        "actionId": {
+                          "const": "edge01"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "auka-02"
+                        },
+                        "actionId": {
+                          "const": "edge02"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "auka-03"
+                        },
+                        "actionId": {
+                          "const": "edge03"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "auka-04"
+                        },
+                        "actionId": {
+                          "const": "edge04"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "auka-05"
+                        },
+                        "actionId": {
+                          "const": "edge05"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 5,
+              "maxItems": 5
+            }
+          },
+          "required": [
+            "id",
+            "tasks"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "solovey"
+            },
+            "tasks": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "solovey-01"
+                        },
+                        "actionId": {
+                          "const": "channel01"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "solovey-02"
+                        },
+                        "actionId": {
+                          "const": "channel02"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "solovey-03"
+                        },
+                        "actionId": {
+                          "const": "channel03"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "solovey-04"
+                        },
+                        "actionId": {
+                          "const": "channel04"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "solovey-05"
+                        },
+                        "actionId": {
+                          "const": "channel05"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 5,
+              "maxItems": 5
+            }
+          },
+          "required": [
+            "id",
+            "tasks"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "firebird"
+            },
+            "tasks": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "firebird-01"
+                        },
+                        "actionId": {
+                          "const": "ray01"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "firebird-02"
+                        },
+                        "actionId": {
+                          "const": "ray02"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "firebird-03"
+                        },
+                        "actionId": {
+                          "const": "ray03"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "firebird-04"
+                        },
+                        "actionId": {
+                          "const": "ray04"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "firebird-05"
+                        },
+                        "actionId": {
+                          "const": "ray05"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 5,
+              "maxItems": 5
+            }
+          },
+          "required": [
+            "id",
+            "tasks"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "koschei"
+            },
+            "tasks": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "koschei-01"
+                        },
+                        "actionId": {
+                          "const": "case01"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "koschei-02"
+                        },
+                        "actionId": {
+                          "const": "case02"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "koschei-03"
+                        },
+                        "actionId": {
+                          "const": "case03"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "koschei-04"
+                        },
+                        "actionId": {
+                          "const": "case04"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/task"
+                    },
+                    {
+                      "properties": {
+                        "id": {
+                          "const": "koschei-05"
+                        },
+                        "actionId": {
+                          "const": "case05"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 5,
+              "maxItems": 5
+            }
+          },
+          "required": [
+            "id",
+            "tasks"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "items": false,
+      "minItems": 5,
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "projectId",
+    "schemaVersion",
+    "lessonId",
+    "lessonRevision",
+    "title",
+    "grade",
+    "topic",
+    "level",
+    "durationMinutes",
+    "locations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "task": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "integer"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "answer": {
+              "type": "string",
+              "pattern": "^[+-]?[0-9]+$"
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "rational"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "answer": {
+              "type": "string",
+              "pattern": "^[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[0-9]+/[+-]?0*[1-9][0-9]*)$"
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ],
+            "tolerance": [
+              "unit"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "decimal"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "answer": {
+              "type": "string",
+              "pattern": "^[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[0-9]+/[+-]?0*[1-9][0-9]*)$"
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ],
+            "tolerance": [
+              "unit"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "unorderedSet"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "answer": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[+-]?(?:[0-9]+(?:[.,][0-9]+)?|[0-9]+/[+-]?0*[1-9][0-9]*)$"
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "singleChoice"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "answer": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "options",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "multiChoice"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "answer": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "options",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "sequence"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 2
+            },
+            "answer": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "minItems": 2,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "items",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "matching"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "left": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "answer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "leftId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "rightId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  }
+                },
+                "required": [
+                  "leftId",
+                  "rightId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "left",
+            "right",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "expressionWhitelist"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "answer": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "answer"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "actionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "teacherReview"
+            },
+            "hint1": {
+              "type": "string",
+              "minLength": 1
+            },
+            "hint2": {
+              "type": "string",
+              "minLength": 1
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimatedMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fieldLabel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "image": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\?#])[A-Za-z0-9_./-]+$"
+            },
+            "imageAlt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rubric": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "id",
+            "actionId",
+            "statement",
+            "type",
+            "hint1",
+            "hint2",
+            "solution",
+            "estimatedMinutes",
+            "source",
+            "rubric"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "image": [
+              "imageAlt"
+            ],
+            "imageAlt": [
+              "image"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

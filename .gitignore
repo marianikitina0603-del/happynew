@@ -1,0 +1,10 @@
+# Local only: never commit private data, secrets or local exports
+.env
+.env.*
+*.local
+local/
+exports/
+sessions/
+__pycache__/
+.DS_Store
+Thumbs.db

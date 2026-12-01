@@ -1,0 +1,11 @@
+import {readFile} from 'node:fs/promises';
+import {runTests} from './tests-core.mjs';
+import {validateLesson,checkAnswer,bankHash} from '../../js/tasks.js';
+import {createDemoHost,empty} from './demo-host.js';
+import {edges,validPayload,nextEdge,committedEdges,routeResult,validateConfig} from './module.js';
+const load=p=>readFile(new URL(p,import.meta.url),'utf8').then(JSON.parse);
+const [bank,schema,registry]=await Promise.all([load('demo-lesson.json'),load('../../data/lesson.schema.json'),load('../../data/actions.json')]);
+const reports=await runTests({bank,schema,registry,validateLesson,checkAnswer,createDemoHost,empty,edges,validPayload,nextEdge,committedEdges,routeResult,validateConfig,hash:await bankHash(bank)});
+for(const r of reports)console.log((r.ok?'PASS ':'FAIL ')+r.name+(r.error?' — '+r.error:''));
+console.log(reports.filter(r=>r.ok).length+'/'+reports.length);
+if(reports.some(r=>!r.ok))process.exitCode=1;

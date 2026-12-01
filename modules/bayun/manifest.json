@@ -1,0 +1,38 @@
+{
+  "id": "bayun",
+  "version": "1.4",
+  "entry": "module.js",
+  "stylesheet": "module.css",
+  "demo": "demo.html",
+  "rewardId": "application",
+  "tasks": [
+    "bayun-01",
+    "bayun-02",
+    "bayun-03",
+    "bayun-04",
+    "bayun-05"
+  ],
+  "actions": [
+    "doc01",
+    "doc02",
+    "doc03",
+    "doc04",
+    "doc05"
+  ],
+  "assets": [
+    "assets/bg/bayun_room.webp",
+    "assets/characters/bayun_idle.webp",
+    "assets/props/bayun_paper.webp",
+    "assets/props/bayun_stamp.webp",
+    "assets/props/bayun_seal.webp",
+    "assets/props/bayun_folder.webp"
+  ],
+  "demoDependencies": [
+    "modules/bayun/demo.js",
+    "modules/bayun/demo-host.js",
+    "modules/bayun/demo-lesson.json",
+    "js/tasks.js",
+    "data/actions.json",
+    "data/lesson.schema.json"
+  ]
+}

@@ -1,0 +1,9 @@
+PASS 1 25 tasks; correct and wrong answers
+PASS 2 24/26 tasks, unknown property, wrong ID
+PASS 3 all ten task types: valid/invalid answers + schema/semantic
+PASS 4 before correct, wrong task, wrong field, wrong stamp
+PASS 5 reload solved before stamp, exact payload, duplicate commit
+PASS 6 complete exactly five, no sixth, idempotent
+PASS 7 repair doc02 only, preserve later commits
+PASS 8 storage failure keeps memory, emits warning
+PASS 9 hash changes with lesson content

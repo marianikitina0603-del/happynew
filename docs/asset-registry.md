@@ -38,19 +38,19 @@
 
 | Путь | Цель | Alpha | Статус | Факт / утверждение |
 |---|---|---|---|---|
-| `assets/bg/solovey_room.webp` | 1920×1080 | не требуется | заблокирован | — |
-| `assets/characters/solovey_idle.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/bg/solovey_room.webp` | 1920×1080 | не требуется | файл в main; визуальная приёмка открыта | 1e275e0d9a80bfd0c7fcc76a5b1aac7faed6e7d2 |
+| `assets/characters/solovey_idle.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | 349d84ca61b73e3d84c857654ffbd1f3adaa3bc4 |
 | `assets/characters/solovey_boast.webp` | 1024×1024 | да | заблокирован | — |
 | `assets/characters/solovey_test.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/characters/solovey_proud.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/props/solovey_frame.webp` | 16:9 | да | заблокирован | — |
-| `assets/props/solovey_trumpet.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/props/solovey_smallbells.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/props/solovey_bigbell.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/props/solovey_drum.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/props/solovey_resonator.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/props/solovey_lever.webp` | 1024×1024 | да | заблокирован | — |
-| `assets/props/solovey_hat.webp` | 1024×1024 | да | заблокирован | — |
+| `assets/characters/solovey_proud.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | 818a7d973d0f41e6c789143cac965383eba876dc |
+| `assets/props/solovey_frame.webp` | 16:9 | да | файл в main; визуальная приёмка открыта | e0194b48c1f6fc33e610a61f4059e028a6b70849 |
+| `assets/props/solovey_trumpet.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | ec99a768056991a7257c1e49663356402d81bfdc |
+| `assets/props/solovey_smallbells.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | c529731531e390281626b9dc5a3d08d4b3d557d9 |
+| `assets/props/solovey_bigbell.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | f143fa63262ddf045a74bd54606eb5d36c8a99c0 |
+| `assets/props/solovey_drum.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | 33cf34fb65fa10a186bb886d5c2b56919acec903 |
+| `assets/props/solovey_resonator.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | 56b3b4e8ff5746e32b42f37a6b0f61314c852fac |
+| `assets/props/solovey_lever.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | 5af20424d447d9720b56105e2bc0241d78c5cd95 |
+| `assets/props/solovey_hat.webp` | 1024×1024 | да | файл в main; визуальная приёмка открыта | 82a700f8e2fe82a1bd07ad8feda14f21f8751e8f |
 | `assets/props/solovey_bells_decor.webp` | 1024×1024 | да | заблокирован | — |
 
 ## Жар-птица (стр. 29–30)
@@ -140,3 +140,6 @@
 | assets/props/auka_lantern.webp | 1254×1254 | 210394 | да |
 | assets/props/auka_sign.webp | 1254×1254 | 224096 | да |
 Макет уже содержит мост и декоративные огни; мост отдельным слоем только при ошибке загрузки макета. Игровые знаки, фонари и линии — отдельные слои, не вшиты в фон. `assets/fx/lantern_glow.webp` отсутствует, свечение CSS. Гирлянда относится к host. Размеры отличны от целевых; исходные ресурсы не менялись. Координаты узлов зафиксированы в [TESTS.md](../modules/auka/TESTS.md), требуют визуальной приёмки.
+
+
+Контроль Соловья 2026-12-02: GitHub подтвердил перечисленные 11 blob; manifest использует 10 (без proud). Целевые размеры в таблице не означают проверенные фактические размеры; alpha, компоновка и авторское утверждение открыты. Имена и сами изображения не изменены.

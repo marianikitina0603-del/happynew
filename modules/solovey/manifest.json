@@ -45,6 +45,7 @@
   ],
   "tests": [
     "modules/solovey/tests.mjs",
+    "modules/solovey/tests-host.mjs",
     "modules/solovey/browser-test.py",
     "modules/solovey/TESTS.md"
   ]

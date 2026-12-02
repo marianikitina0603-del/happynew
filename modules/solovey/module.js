@@ -44,7 +44,10 @@ export function mount(root,config,savedState,api){
  const hat=layer(asset('props','hat'),'sv-hat','Шапка');stage.append(hat);
  const grid=el('div','sv-bays'),cards=[];
  const guide=el('section','sv-guide'),guideTitle=el('h3'),purpose=el('p'),options=el('div','sv-options');
- guide.append(guideTitle,purpose,options);
+ const mobileTask=button('Открыть задачу','',()=>{const b=currentBay(config,state);if(b)void request(b);});
+ const mobileLever=button('Перевести рычаг','',()=>{const b=currentBay(config,state);if(b)lever(b);});
+ guide.append(guideTitle,purpose,mobileTask,options,mobileLever);
+ mobileTask.classList.add('sv-mobile-task');mobileLever.classList.add('sv-mobile-lever');
  const feedback=el('p','sv-feedback');feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
  const audioStatus=el('span','sv-audio-status','Без звука');audioStatus.setAttribute('role','status');
  const music=createMusic({onStatus:s=>{if(!dead){audioStatus.textContent=s;updateAudio();}}});
@@ -53,13 +56,13 @@ export function mount(root,config,savedState,api){
  const play=button('Слушать','',()=>{void music.play();});
  const stop=button('Стоп','',()=>music.stop());
  controls.append(mute,play,stop,audioStatus);
- function updateAudio(){mute.textContent=music.muted?'Включить звук':'Выключить звук';mute.setAttribute('aria-pressed',String(!music.muted));play.disabled=music.muted||!resultFor(state).activeChannels.length;stop.disabled=!music.playing;}
+ function updateAudio(){mute.textContent=music.muted?'Включить звук':'Выключить звук';mute.setAttribute('aria-pressed',String(!music.muted));play.disabled=music.muted||!resultFor(state).activeChannels.length;stop.disabled=!music.playing&&!music.starting;}
  function say(m){notice=m;feedback.textContent=m;api.feedback(m);}
  function wrong(m){selectedWrong=null;hat.classList.remove('sv-shake');void hat.offsetWidth;hat.classList.add('sv-shake');say(m);draw();}
  function selectSetting(b,id){
   if(dead||busy)return;
   if(currentBay(config,state)!==b||state.taskStates[b.taskId]?.status!=='solved')return wrong('Сначала пройдите проверку знаний для текущего элемента.');
-  if(id!==b.settingId){selectedWrong=id;api.saveSceneState({pendingSettingId:null});wrong('Настройка не соответствует назначению. Ответ сохранён.');selectedWrong=id;draw();return;}
+  if(id!==b.settingId){selectedWrong=id;api.saveSceneState({pendingSettingId:null});wrong('Настройка не соответствует назначению. Верный ответ остаётся принятым.');selectedWrong=id;draw();return;}
   selectedWrong=null;const r=api.saveSceneState({pendingSettingId:id});
   say(r?.ok?'Настройка принята. Теперь переведите рычаг.':'Настройка не сохранена. Повторите выбор.');draw();
  }
@@ -74,7 +77,7 @@ export function mount(root,config,savedState,api){
    else if(r.status==='incorrect')say('Проверьте ответ. Прогресс сохранён.');
    else say('Проверка закрыта. Можно продолжить позже.');
   }catch{if(!dead)say('Не удалось открыть задачу. Повторите попытку.');}
-  finally{busy=false;if(!dead)draw();}
+  finally{busy=false;if(!dead){draw();const first=options.querySelector('button');if(first)first.focus();else if(!mobileTask.disabled&&mobileTask.getClientRects().length)mobileTask.focus();else cards.find(x=>x.b===b)?.part.focus();}}
  }
  function lever(b){
   if(dead||busy||committed(state,b))return;
@@ -85,7 +88,7 @@ export function mount(root,config,savedState,api){
    if(r?.ok){selectedWrong=null;say('Канал включён. Настройка зафиксирована.');}
    else if(r?.reason!=='alreadyCommitted')wrong('Действие не принято. Верный ответ сохранён.');
   }catch{if(!dead)say('Действие не принято. Повторите попытку.');}
-  finally{busy=false;if(!dead)draw();}
+  finally{busy=false;if(!dead){draw();const next=currentBay(config,state);if(next!==b){if(next){if(!mobileTask.disabled&&mobileTask.getClientRects().length)mobileTask.focus();else cards.find(x=>x.b===next)?.part.focus();}else mute.focus();}}}
  }
  for(const b of BAYS){
   const card=el('article','sv-bay');card.dataset.channel=b.channelId;
@@ -114,6 +117,8 @@ export function mount(root,config,savedState,api){
    label.textContent=on?'Включён · '+b.label:ready?'Готов к включению':is&&solved?'Выберите настройку':status==='pendingTeacher'?'Ожидает учителя':is?'Ожидает ответа':'Заблокирован';
   }
   const solved=active&&state.taskStates?.[active.taskId]?.status==='solved';
+  mobileTask.hidden=!active||!!solved;mobileTask.disabled=busy||!active||state.taskStates?.[active?.taskId]?.status==='locked';
+  mobileLever.hidden=!active||!solved;mobileLever.disabled=busy||!active||!solved||state.sceneState?.pendingSettingId!==active.settingId;
   guideTitle.textContent=done.activeChannels.length===5?'Все пять каналов включены':active?'Карточка испытаний · '+active.name:'Ожидание указаний общего модуля';
   purpose.textContent=active?active.purpose:done.activeChannels.length===5?'Пять принятых партий готовы к прослушиванию.':'Восстановление завершено; ожидается обновление конфигурации host.';
   const key=active?.channelId+'|'+!!solved;

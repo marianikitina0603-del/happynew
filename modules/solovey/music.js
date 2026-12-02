@@ -15,13 +15,13 @@ export function notesForBeat(beat,channels){
  return out;
 }
 export function createMusic({Context=globalThis.AudioContext??globalThis.webkitAudioContext,onStatus=()=>{},clock=globalThis}={}){
- let ctx=null,bus=null,limiter=null,timer=null,next=0,beat=0,channels=[],muted=true,playing=false,disposed=false,token=0;
+ let ctx=null,bus=null,limiter=null,timer=null,next=0,beat=0,channels=[],muted=true,playing=false,starting=false,disposed=false,token=0;
  const nodes=new Set();
  const report=s=>onStatus(s);
  function silence(){
   if(timer!==null){clock.clearInterval(timer);timer=null;}
   for(const item of nodes){try{item.o.stop();}catch{}try{item.o.disconnect();item.g.disconnect();}catch{}}
-  nodes.clear();playing=false;
+  nodes.clear();playing=false;starting=false;
  }
  function stop(){token++;silence();report('Остановлено');}
  function setChannels(ids){channels=[...new Set(ids)];if(!channels.length&&playing)stop();}
@@ -44,17 +44,17 @@ export function createMusic({Context=globalThis.AudioContext??globalThis.webkitA
  }
  async function play(){
   if(disposed||muted||!channels.length)return false;
-  stop();const own=token;
+  stop();const own=token;starting=true;report('Подготовка звука…');
   try{
    if(!Context)throw Error('Web Audio');
    if(!ctx){ctx=new Context();bus=ctx.createGain();bus.gain.value=.65;limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.knee.value=0;limiter.ratio.value=20;limiter.attack.value=.003;limiter.release.value=.15;bus.connect(limiter);limiter.connect(ctx.destination);}
    await ctx.resume();
    if(disposed||muted||own!==token)return false;
    if(ctx.state!=='running')throw Error('AudioContext suspended');
-   playing=true;beat=0;next=ctx.currentTime+.05;tick();if(!playing)return false;
+   starting=false;playing=true;beat=0;next=ctx.currentTime+.05;tick();if(!playing)return false;
    timer=clock.setInterval(tick,40);report('Воспроизведение · 8 тактов');return true;
   }catch{if(own===token&&!disposed){stop();report('Аудио недоступно; настройки сохранены');}return false;}
  }
  function destroy(){if(disposed)return;disposed=true;stop();try{bus?.disconnect();limiter?.disconnect();const closing=ctx?.close();closing?.catch(()=>{});}catch{}ctx=null;bus=null;limiter=null;}
- return {play,stop,setMute,setChannels,destroy,get muted(){return muted;},get playing(){return playing;}};
+ return {play,stop,setMute,setChannels,destroy,get muted(){return muted;},get playing(){return playing;},get starting(){return starting;}};
 }

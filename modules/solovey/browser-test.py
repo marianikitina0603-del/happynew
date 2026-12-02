@@ -9,7 +9,7 @@ with sync_playwright() as p:
     page.goto(url)
     page.locator('.sv-bay').first.wait_for()
     assert page.locator('.sv-bay').count()==5
-    page.locator('[data-action=channel02]').click()
+    page.locator('[data-action=channel02]').click(force=True)
     assert 'заблокирован' in page.locator('.sv-feedback').inner_text()
     for i,(answer,setting) in enumerate(zip(['1,9','7','3','32','7'],['melody','highNotes','accent','rhythm','harmony']),1):
         page.locator(f'[data-task=solovey-0{i}]').click()
@@ -20,7 +20,7 @@ with sync_playwright() as p:
         page.locator('#answer').press('Enter')
         wrong=page.locator(f'.sv-option:not([data-setting={setting}])')
         wrong.click()
-        assert 'Ответ сохранён' in page.locator('.sv-feedback').inner_text()
+        assert 'Верный ответ остаётся принятым' in page.locator('.sv-feedback').inner_text()
         page.locator(f'[data-setting={setting}]').click()
         page.reload()
         page.locator(f'[data-setting={setting}]').wait_for()

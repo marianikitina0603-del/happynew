@@ -1,0 +1,51 @@
+{
+  "id": "solovey",
+  "version": "1.4",
+  "entry": "module.js",
+  "stylesheet": "module.css",
+  "demo": "demo.html",
+  "rewardId": "license",
+  "musicPresetId": "newYearOriginal",
+  "tasks": [
+    "solovey-01",
+    "solovey-02",
+    "solovey-03",
+    "solovey-04",
+    "solovey-05"
+  ],
+  "actions": [
+    "channel01",
+    "channel02",
+    "channel03",
+    "channel04",
+    "channel05"
+  ],
+  "assets": [
+    "assets/bg/solovey_room.webp",
+    "assets/characters/solovey_idle.webp",
+    "assets/props/solovey_frame.webp",
+    "assets/props/solovey_trumpet.webp",
+    "assets/props/solovey_smallbells.webp",
+    "assets/props/solovey_bigbell.webp",
+    "assets/props/solovey_drum.webp",
+    "assets/props/solovey_resonator.webp",
+    "assets/props/solovey_lever.webp",
+    "assets/props/solovey_hat.webp"
+  ],
+  "dependencies": [
+    "modules/solovey/music.js"
+  ],
+  "demoDependencies": [
+    "modules/solovey/demo.js",
+    "modules/solovey/demo-host.js",
+    "modules/solovey/demo-lesson.json",
+    "js/tasks.js",
+    "data/actions.json",
+    "data/lesson.schema.json"
+  ],
+  "tests": [
+    "modules/solovey/tests.mjs",
+    "modules/solovey/browser-test.py",
+    "modules/solovey/TESTS.md"
+  ]
+}

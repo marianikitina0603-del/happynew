@@ -109,7 +109,9 @@ function map(){
 }
 function room(r){
  const cfg=story.rooms.find(x=>x.id===r),s=el('section',undefined,'room-host'),controls=el('div',undefined,'room-controls');
- s.append(el('h2',cfg.title),el('p',cfg.hero+' · '+host.derived.byRoom[r].length+'/5'));
+ const caption=el('div',undefined,'room-caption');
+ caption.append(el('h2',cfg.title),el('p',cfg.hero+' · '+host.derived.byRoom[r].length+'/5','room-caption-progress'));
+ s.append(caption);
  const slot=el('div',undefined,'module-slot');slot.id='module-root';slot.append(el('p','Загрузка комнаты…'));s.append(slot);
  controls.append(button('Диалог',()=>{const after=host.derived.complete.includes(r);showDialogue(cfg.title,after?cfg.after:cfg.before,r+(after?':after':':before'))}),button('Устав',showLaw));
  const jokes={bayun:['Миска с инвентарным номером','Срочно с прошлого века','Часы с ещё не начавшимся обедом'],auka:['Книга жалоб избушки на нехватку прогулок'],solovey:['Просьба не колдовать в очереди'],firebird:['Отражение на рассмотрении'],koschei:['Объект праздничного назначения']}[r];

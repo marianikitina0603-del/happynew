@@ -76,3 +76,10 @@ header h1{font-size:clamp(1.6rem,3.2vw,2.4rem)}
  .hut-map-stage .room-grid button[data-room=solovey]{--w:24%}
  .hut-map-stage .room-grid button[data-room=firebird]{--w:29%}
 }
+
+/* Компактный общий заголовок пяти комнат; внутренние сцены модулей не меняются. */
+.room-host{padding:clamp(.35rem,.8vw,.65rem);gap:.4rem}
+.room-host>.room-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem .8rem;min-width:0;padding:.1rem .25rem .25rem}
+.room-host>.room-caption>h2{font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.2;margin:0;min-width:0;overflow-wrap:anywhere}
+.room-caption-progress{font-size:.875rem;line-height:1.25;color:var(--paper);margin:0;min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){.room-host>.room-caption{padding:.1rem .15rem .2rem;gap:.15rem .5rem}.room-caption-progress{font-size:.8rem}}

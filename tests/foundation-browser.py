@@ -69,7 +69,7 @@ def drag(page,source,target):
 def check_navigation_layout(page):
  expect(page.locator('header h1')).to_have_text('Яга в отпуске')
  expect(page.locator('header small')).to_have_count(0)
- expect(page.locator('#toolbar button')).to_have_count(8)
+ expect(page.locator('#toolbar button')).to_have_count(9) # includes sound toggle
  main=page.locator('#app').bounding_box();nav=page.locator('#toolbar').bounding_box()
  assert main and nav and nav['x']>=main['x']+main['width']-1
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -113,6 +113,12 @@ def run():
     btn(page,'План').click()
     if ri==1:check_hut_map(page)
     page.locator('.room-grid button').nth(ri).click();close_story(page)
+   caption=page.locator('.room-host > .room-caption')
+   expect(caption.locator('h2')).to_have_text(STORY['rooms'][ri]['title'])
+   expect(caption.locator('.room-caption-progress')).to_have_text(STORY['rooms'][ri]['hero']+' · 0/5')
+   box=caption.bounding_box();slot=page.locator('#module-root').bounding_box()
+   assert box and slot and box['height']<=48 and 0<=slot['y']-(box['y']+box['height'])<=12
+   print('PASS compact room caption',r,flush=True)
    for i,t in enumerate(BANK['locations'][ri]['tasks'],1):
     n=f'{i:02}';a=REG['actions'][ri*5+i-1];pl=a['expectedPayload'];sel={'bayun':f'#{t["id"]} .by-open','auka':f'[data-task="{t["id"]}"]','solovey':f'[data-task="{t["id"]}"]','firebird':f'[data-task="{t["id"]}"]','koschei':f'#chest{n}'}[r];page.locator(sel).click();solve(page,t,i==1);page.wait_for_timeout(100)
     if i==1:

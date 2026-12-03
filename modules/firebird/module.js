@@ -43,7 +43,7 @@ export function validateConfig(c){
 }
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const btn=(txt,cls,fn)=>{const n=el('button',cls,txt);n.type='button';n.onclick=fn;return n;};
-function image(path,cls){const i=el('img',cls);i.alt='';i.draggable=false;i.onerror=()=>{i.hidden=true;i.parentElement?.classList.add('fb-missing');};i.src=url(path);return i;}
+function image(path,cls){const i=el('img',cls);i.alt='';i.draggable=false;i.onerror=()=>{i.hidden=true;i.classList.add('fb-missing');};i.src=url(path);return i;}
 function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 export async function loadParts(){
  const im=new Image();im.src=url(MASTER);await im.decode();
@@ -56,11 +56,22 @@ export async function loadParts(){
  for(let i=0;i<out.length;i+=4){if(out[i+3]!==src.data[i+3]||out[i+3]&&[0,1,2].some(k=>out[i+k]!==src.data[i+k]))difference++;}
  // Canvas premultiplied-alpha roundtrip can introduce rounding on semitransparent edge pixels.
  // Keep a visible diagnostic; offline WebP export is the authoritative straight-RGBA test.
- return {sources:parts.map(p=>p.toDataURL('image/png')),boxes,width:w,height:h,difference};
+ const names=['center',...RAYS.map(r=>r.rayId)];
+ const sources=await Promise.all(parts.map(async(p,k)=>{
+  const path='assets/props/firebird/'+names[k]+'.webp',candidate=new Image();
+  candidate.src=url(path);
+  try{await candidate.decode();if(candidate.naturalWidth!==w||candidate.naturalHeight!==h)throw Error('Размер');
+   const q=makeCanvas(w,h),qc=q.getContext('2d',{willReadFrequently:true});qc.drawImage(candidate,0,0);
+   const v=qc.getImageData(0,0,w,h).data,expected=p.getContext('2d').getImageData(0,0,w,h).data;
+   for(let i=0;i<v.length;i+=4)if(v[i+3]!==expected[i+3]||v[i+3]&&[0,1,2].some(j=>v[i+j]!==expected[i+j]))throw Error('Пиксели');
+   return url(path);
+  }catch{return p.toDataURL('image/png');}
+ }));
+ return {sources,boxes,width:w,height:h,difference,exported:sources.filter(s=>!s.startsWith('data:')).length};
 }
 export function mount(root,config,savedState,api){
  validateConfig(config);
- let state=savedState,dead=false,busy=false,completeSent=false,drag=null,parts=null,notice='',selected=null,errors=0;
+ let state=savedState,dead=false,busy=false,completeSent=false,drag=null,parts=null,notice='',selected=null,errors=0,masterFailed=false,clickTimer=null;
  const zone=config.snapZone??.11;
  const shell=el('section','fb-game'),heading=el('h2','','Перья строгой отчётности'),count=el('strong','fb-count'),head=el('header','fb-head');head.append(heading,count);
  const stage=el('div','fb-stage'),bg=image('assets/bg/firebird_room.webp','fb-bg'),hero=image('assets/characters/firebird_idle.webp','fb-hero');
@@ -108,7 +119,7 @@ export function mount(root,config,savedState,api){
   const rect=board.getBoundingClientRect(),size=rect.width;Object.assign(d.ghost.style,{width:size+'px',height:size+'px',left:e.clientX-size*d.fx+'px',top:e.clientY-size*d.fy+'px'});
  }
  function end(e,cancel=false){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;d.ghost?.remove();if(piece.hasPointerCapture(e.pointerId))piece.releasePointerCapture(e.pointerId);if(cancel)return;
-  if(d.moved){suppressClick=true;setTimeout(()=>suppressClick=false,0);const r=board.getBoundingClientRect(),b=current(config,state);if(!b)return;
+  if(d.moved){suppressClick=true;clearTimeout(clickTimer);clickTimer=setTimeout(()=>{suppressClick=false;clickTimer=null;},0);const r=board.getBoundingClientRect(),b=current(config,state);if(!b)return;
    // Dragged anchor (not just pointer) is measured in current board coordinates; no scale-dependent pixels.
    const a=ANCHORS[RAYS.indexOf(b)],x=(e.clientX-r.left)/r.width+a[0]-d.fx,y=(e.clientY-r.top)/r.height+a[1]-d.fy;
    place(hitSlot(x,y,zone));}
@@ -119,16 +130,16 @@ export function mount(root,config,savedState,api){
  function fill(n,index){const source=parts?.sources[index];if(n.dataset.part===String(index)&&n.dataset.real===String(!!source))return;n.dataset.part=String(index);n.dataset.real=String(!!source);n.replaceChildren();if(source){const im=el('img','fb-part');im.alt='';im.draggable=false;im.src=source;n.append(im);}else if(index===0)n.append(el('span','fb-center-fallback','◆'));else {const f=el('span','fb-ray-fallback','');const a=ANCHORS[index-1];f.style.left=a[0]*100+'%';f.style.top=a[1]*100+'%';f.style.transform='translate(-50%,-50%) rotate('+((index-1)*72)+'deg)';n.append(f);}}
  function draw(){if(dead)return;const b=current(config,state),done=resultFor(state).placedRays,solved=!!b&&state.taskStates[b.taskId]?.status==='solved',all=done.length===5;
   count.textContent=done.length+' / 5 лучей';glow.style.opacity=String(done.length*.18);board.style.setProperty('--fb-light',String(done.length/5));fill(center,0);
-  master.hidden=!all;center.hidden=all&&!master.parentElement.classList.contains('fb-missing');
-  RAYS.forEach((r,i)=>{const p=slots[i],placed=done.includes(r.rayId),hint=selected===r.rayId;fill(p.layer,i+1);p.layer.hidden=!placed||(all&&!master.parentElement.classList.contains('fb-missing'));p.target.hidden=all;p.target.classList.toggle('fb-occupied',placed);p.target.classList.toggle('fb-hint',hint);p.target.classList.toggle('fb-strong',hint&&errors>=2);p.arrow.hidden=!(hint&&errors>=2);p.target.disabled=!selected||busy;p.target.setAttribute('aria-label','Место '+(i+1)+': '+r.name+(placed?', занято':'')+(hint&&errors>=2?', усиленная подсказка':''));
+  master.hidden=!all||masterFailed;center.hidden=all&&!masterFailed;
+  RAYS.forEach((r,i)=>{const p=slots[i],placed=done.includes(r.rayId),hint=selected===r.rayId;fill(p.layer,i+1);p.layer.hidden=!placed||(all&&!masterFailed);p.target.hidden=all;p.target.classList.toggle('fb-occupied',placed);p.target.classList.toggle('fb-hint',hint);p.target.classList.toggle('fb-strong',hint&&errors>=2);p.arrow.hidden=!(hint&&errors>=2);p.target.disabled=!selected||busy;p.target.setAttribute('aria-label','Место '+(i+1)+': '+r.name+(placed?', занято':'')+(hint&&errors>=2?', усиленная подсказка':''));
    const st=state.taskStates[r.taskId]?.status;buttons[i].textContent='ВП-0'+(i+1)+' · '+TITLES[i]+' — '+(placed?'установлен':st==='solved'?'луч доступен':st==='pendingTeacher'?'ожидает учителя':b===r?'открыть задачу':'закрыто');buttons[i].disabled=busy||b!==r||!['ready','pendingTeacher'].includes(st);altTargets[i].disabled=!selected||busy;});
   piece.disabled=!solved||busy;piece.hidden=!solved;piece.setAttribute('aria-pressed',String(!!selected));altSelect.disabled=!solved||busy;alt.hidden=all;trayLabel.textContent=all?'Звезда собрана':solved?'Лоток: луч '+b.name:'Луч пока заблокирован';if(solved)fill(preview,RAYS.indexOf(b)+1);
   if(!notice)status.textContent=all?'Пять лучей подтверждены.':solved?'Выберите луч и его место.':'Откройте очередную карточку сертификации.';
   if(all&&!completeSent){completeSent=true;try{const r=api.completeLocation(resultFor(state));if(!r?.ok){completeSent=false;say('Итог пока не подтверждён host.');}}catch{completeSent=false;say('Итог пока не подтверждён host.');}}
  }
- master.addEventListener('error',()=>{master.parentElement.classList.add('fb-missing');draw();},opt);
+ master.addEventListener('error',()=>{masterFailed=true;draw();},opt);
  function render(next){if(dead)return;state=next;sync();draw();}
  sync();draw();
- loadParts().then(p=>{if(dead)return;parts=p;diagnostic.textContent=p.difference?'Слои из мастера; обнаружено отличий при Canvas-композиции: '+p.difference+'. Требуется проверка экспорта.':'Слои исходной звезды совпали при Canvas-композиции.';diagnostic.dataset.boxes=JSON.stringify(p.boxes);draw();}).catch(()=>{if(!dead){diagnostic.textContent='Графика звезды недоступна: включена условная схема. Требуется проверка ресурсов перед выпуском.';draw();}});
- return {render,destroy(){dead=true;abort.abort();drag?.ghost?.remove();if(drag&&piece.hasPointerCapture(drag.id))piece.releasePointerCapture(drag.id);drag=null;shell.remove();}};
+ loadParts().then(p=>{if(dead)return;parts=p;diagnostic.textContent=p.difference?'Слои из мастера; обнаружено отличий при Canvas-композиции: '+p.difference+'. Требуется проверка экспорта.':'Слои исходной звезды совпали при Canvas-композиции. Проверено отдельных WebP: '+p.exported+'/6.';diagnostic.dataset.boxes=JSON.stringify(p.boxes);draw();}).catch(()=>{if(!dead){diagnostic.textContent='Графика звезды недоступна: включена условная схема. Требуется проверка ресурсов перед выпуском.';draw();}});
+ return {render,destroy(){dead=true;abort.abort();clearTimeout(clickTimer);drag?.ghost?.remove();if(drag&&piece.hasPointerCapture(drag.id))piece.releasePointerCapture(drag.id);drag=null;shell.remove();}};
 }

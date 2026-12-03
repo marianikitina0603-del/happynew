@@ -27,7 +27,7 @@
     "assets/fx/firebird_star_glow.webp"
   ],
   "derivedAssets": {
-    "mode": "runtime-lossless-PNG-from-master; optional offline WebP export",
+    "mode": "validated exported lossless WebP when present; runtime lossless PNG fallback from master",
     "expected": [
       "assets/props/firebird/center.webp",
       "assets/props/firebird/ray01.webp",
@@ -77,6 +77,7 @@
     "modules/firebird/tests.mjs",
     "modules/firebird/browser-test.py",
     "modules/firebird/TESTS.md",
-    "modules/firebird/split-star.py"
+    "modules/firebird/split-star.py",
+    "modules/firebird/tests-host.mjs"
   ]
 }

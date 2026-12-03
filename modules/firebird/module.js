@@ -55,7 +55,7 @@ export async function loadParts(){
  const out=j.getImageData(0,0,w,h).data;let difference=0;
  for(let i=0;i<out.length;i+=4){if(out[i+3]!==src.data[i+3]||out[i+3]&&[0,1,2].some(k=>out[i+k]!==src.data[i+k]))difference++;}
  // Canvas premultiplied-alpha roundtrip can introduce rounding on semitransparent edge pixels.
- // Keep a visible diagnostic; offline WebP export is the authoritative straight-RGBA test.
+ // Keep diagnostic data for QA; offline WebP export is the authoritative straight-RGBA test.
  const names=['center',...RAYS.map(r=>r.rayId)];
  const sources=await Promise.all(parts.map(async(p,k)=>{
   const path='assets/props/firebird/'+names[k]+'.webp',candidate=new Image();
@@ -93,7 +93,7 @@ export function mount(root,config,savedState,api){
  const alt=el('div','fb-alt');const altSelect=btn('Выбрать луч','',choose);alt.append(altSelect);
  const altTargets=RAYS.map((b,i)=>{const n=btn('Место '+(i+1)+': '+b.name,'',()=>place(b.targetId));alt.append(n);return n;});
  const status=el('p','fb-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- const diagnostic=el('p','fb-diagnostic','Загрузка графики…');diagnostic.setAttribute('role','status');
+ const diagnostic=el('p','fb-diagnostic','Загрузка графики…');diagnostic.hidden=config.showDiagnostics!==true;if(!diagnostic.hidden)diagnostic.setAttribute('role','status');
  shell.append(head,stage,cards,alt,status,diagnostic);root.replaceChildren(shell);
  const say=m=>{if(!dead){notice=m;status.textContent=m;api.feedback(m);}};
  function sync(){const b=current(config,state),solved=b&&state.taskStates[b.taskId]?.status==='solved';selected=solved&&state.sceneState?.selectedRayId===b.rayId?b.rayId:null;errors=solved&&Number.isSafeInteger(state.sceneState?.placementErrors)?Math.max(0,state.sceneState.placementErrors):0;}
@@ -140,6 +140,6 @@ export function mount(root,config,savedState,api){
  master.addEventListener('error',()=>{masterFailed=true;draw();},opt);
  function render(next){if(dead)return;state=next;sync();draw();}
  sync();draw();
- loadParts().then(p=>{if(dead)return;parts=p;diagnostic.textContent=p.difference?'Слои из мастера; обнаружено отличий при Canvas-композиции: '+p.difference+'. Требуется проверка экспорта.':'Слои исходной звезды совпали при Canvas-композиции. Проверено отдельных WebP: '+p.exported+'/6.';diagnostic.dataset.boxes=JSON.stringify(p.boxes);draw();}).catch(()=>{if(!dead){diagnostic.textContent='Графика звезды недоступна: включена условная схема. Требуется проверка ресурсов перед выпуском.';draw();}});
+ loadParts().then(p=>{if(dead)return;parts=p;diagnostic.textContent=p.difference?'Слои из мастера; обнаружено отличий при Canvas-композиции: '+p.difference+'. Требуется проверка экспорта.':'Слои исходной звезды совпали при Canvas-композиции. Проверено отдельных WebP: '+p.exported+'/6.';diagnostic.dataset.boxes=JSON.stringify(p.boxes);if(p.difference||p.exported!==6)console.warn('[firebird]',diagnostic.textContent);draw();}).catch(()=>{if(!dead){diagnostic.textContent='Графика звезды недоступна: включена условная схема. Требуется проверка ресурсов перед выпуском.';console.warn('[firebird]',diagnostic.textContent);draw();}});
  return {render,destroy(){dead=true;abort.abort();clearTimeout(clickTimer);drag?.ghost?.remove();if(drag&&piece.hasPointerCapture(drag.id))piece.releasePointerCapture(drag.id);drag=null;shell.remove();}};
 }

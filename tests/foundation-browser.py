@@ -184,6 +184,13 @@ def run():
       page=restart(b,page);assert state(page)['sceneStates']['solovey']['pendingSettingId']==pl['settingId'];print('PASS reopen selected musical setting',flush=True)
      page.locator(f'[data-action={a["actionId"]}]').click()
     elif r=='firebird':
+     if i==1:
+      diagnostic=page.locator('.fb-diagnostic')
+      expect(diagnostic).to_have_count(1)
+      expect(diagnostic).to_be_hidden()
+      expect(diagnostic).to_contain_text('6/6',timeout=15000)
+      assert diagnostic.get_attribute('role') is None
+      print('PASS graphics audit retained but hidden in production',flush=True)
      btn(page,'Выбрать луч').click()
      if i==1:page.locator('[data-slot=slot02]').tap();page.locator('[data-slot=slot03]').tap();expect(page.locator('[data-slot=slot01]')).to_have_class(__import__('re').compile('fb-strong'))
      if i==1:

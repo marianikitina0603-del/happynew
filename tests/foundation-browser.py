@@ -105,9 +105,29 @@ def check_hut_map(page):
   assert btn(page,'Наружная дверь — праздничная поляна').is_disabled()
  page.set_viewport_size({'width':1280,'height':1000})
  print('PASS hut map room positions, separate status, locks and mobile width',flush=True)
+def check_inventory(page,ids,mobile=False):
+ btn(page,'Инвентарь').click()
+ expect(page.locator('#modal-title')).to_have_text('Инвентарь')
+ cards=page.locator('.inventory-grid .inventory-card')
+ expect(cards).to_have_count(len(ids))
+ assert cards.evaluate_all("(els)=>els.map(e=>e.dataset.inventoryId)")==ids
+ for card in cards.all():
+  expect(card.locator('.inventory-name')).to_be_visible()
+  expect(card.locator('img.inventory-picture')).to_be_visible()
+  expect(card.locator('img.inventory-picture')).to_have_js_property('complete',True)
+  assert card.locator('img.inventory-picture').evaluate("(e)=>e.naturalWidth>0")
+ if mobile:
+  old=page.viewport_size
+  page.set_viewport_size({'width':390,'height':844})
+  assert page.locator('.inventory-grid').evaluate("(e)=>e.scrollWidth<=e.clientWidth")
+  assert page.locator('#modal').evaluate("(e)=>e.scrollWidth<=e.clientWidth")
+  page.set_viewport_size(old)
+ page.locator('#modal-close').click()
+ expect(page.locator('dialog')).not_to_be_visible()
+ print('PASS illustrated inventory',len(ids),flush=True)
 def run():
  with sync_playwright() as p:
-  b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);btn(page,'Приступить к обязанностям').click();close_story(page)
+  b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);check_inventory(page,['key','rulebook']);btn(page,'Приступить к обязанностям').click();close_story(page)
   for ri,r in enumerate(ROOMS):
    if ri:
     btn(page,'План').click()
@@ -167,6 +187,7 @@ def run():
      page.locator(f'#case{n}').press('Enter')
     expect(page.locator('#status')).to_contain_text(f'{ri*5+i}/25 действий');assert len(state(page)['completedActions'])==ri*5+i;print('PASS DOM',r,n,flush=True)
    close_story(page)
+   check_inventory(page,['key','rulebook']+ROOMS[:ri+1]+(['gift_apple','gift_mirror','gift_tablecloth','gift_boots','gift_yarn'] if ri==4 else []),mobile=ri==4)
    if ri==4:
     page=restart(b,page);expect(btn(page,'Утвердить дело')).to_be_visible();print('PASS reopen after last commit',flush=True)
   btn(page,'Утвердить дело').click();btn(page,'Поставить печать «Утверждено»').click();close_story(page);btn(page,'План').click();btn(page,'Наружная дверь — праздничная поляна').click();close_story(page)

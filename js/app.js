@@ -6,6 +6,7 @@ import {validateLesson} from './tasks.js';
 import {renderMath,hasFraction} from './math-display.js';
 import {SceneAudio,withPresentationAudio} from './soundscape.js';
 import {parseDialogue,portraitFor} from './dialogue.js';
+import {inventoryEntries} from './inventory.js';
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),body=$('#modal-body'),toolbar=$('#toolbar'),status=$('#status'),notice=$('#notice');
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const button=(text,fn,disabled=false)=>{const b=el('button',text);b.type='button';b.disabled=disabled;b.addEventListener('click',fn);return b};
@@ -76,7 +77,17 @@ function smForm(){const f=el('article',undefined,'paper');f.append(el('h3','СМ
 function folder(){return list(story.rooms.map(r=>(host.derived.complete.includes(r.id)?'✓ ':'○ ')+r.reward))}
 function showFolder(){show('Дело №001',folder(),el('p',host.state.approvedCase?'Утверждено':'Ожидает утверждения'),smForm())}
 function showJournal(){show('Журнал',list(story.rooms.map(r=>`${r.title}: ${host.derived.byRoom[r.id].length}/5`)),el('p',`Попытки: ${Object.values(host.state.taskStates).reduce((a,t)=>a+t.attempts,0)} · Помощь: ${Object.values(host.state.taskStates).reduce((a,t)=>a+t.hints,0)}`),el('p',`Repair: ${host.derived.repair.join(', ')||'нет'}`),el('p',`Осмотры: ${host.derived.checks.length}/4`))}
-function showInventory(){show('Инвентарь',list(['Ключ','Лесной устав',...story.rooms.filter(r=>host.derived.complete.includes(r.id)).map(r=>r.reward),...host.derived.results.koschei.placedGiftIds]))}
+function showInventory(){
+ const grid=el('ul',undefined,'inventory-grid');
+ for(const item of inventoryEntries(story,host.derived)){
+  const card=el('li',undefined,'inventory-card');card.dataset.inventoryId=item.id;
+  const art=el('div',undefined,'inventory-art');art.setAttribute('aria-hidden','true');
+  art.append(image(item.asset,item.title,'inventory-picture'));
+  if(item.badge)art.append(image(item.badge,'','inventory-badge'));
+  card.append(art,el('span',item.title,'inventory-name'));grid.append(card);
+ }
+ show('Инвентарь',grid);
+}
 function download(){const url=URL.createObjectURL(new Blob([JSON.stringify(host.export(),null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='happynew-session-'+host.state.sessionId+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
 function createHost(snapshot,pseudonym){return new Host({bank,schema,registry,hash,storage:store,teacher,config:{allowProgress:true,allowTasks:true,musicPresetId:story.musicPresetId,starMasterAsset:story.starMasterAsset},snapshot,pseudonym});}
 function audioSettings(){const div=el('fieldset');div.append(el('legend','Звук'));const mute=el('input');mute.type='checkbox';mute.checked=audio.muted;const ml=el('label','Выключить все звуки');ml.prepend(mute);mute.onchange=()=>{audio.setMute(mute.checked);refresh()};div.append(ml);const controls={};for(const [key,name] of [['music','Музыка'],['effects','Эффекты'],['ambient','Окружение']]){const l=el('label',name+' · ');const i=el('input');i.type='range';i.min='0';i.max='100';i.step='5';i.value=String(audio.levels[key]);i.setAttribute('aria-label',name);const output=el('span',i.value+'%');i.oninput=()=>{audio.setLevels({[key]:Number(i.value)});output.textContent=i.value+'%'};l.append(i,output);div.append(l);controls[key]={i,output}}div.append(button('Тихий режим для урока',()=>{audio.setLevels({music:0,effects:30,ambient:0});for(const [k,{i,output}] of Object.entries(controls)){i.value=String(audio.levels[k]);output.textContent=i.value+'%'}}));return div}

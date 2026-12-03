@@ -7,6 +7,8 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={'width':1100,'height':800},has_touch=True)
     page.goto(URL)
     page.locator('[data-task="firebird-01"]').wait_for()
+    page.wait_for_function("document.querySelector('.fb-diagnostic')?.textContent !== 'Загрузка графики…'")
+    assert 'Слои исходной звезды совпали' in page.locator('.fb-diagnostic').inner_text()
     def task(i,answer):
         page.locator(f'[data-task="firebird-0{i}"]').click()
         page.locator('#answer').fill(str(answer))
@@ -30,8 +32,21 @@ with sync_playwright() as p:
     assert '1 / 5' in page.locator('.fb-count').inner_text()
     for i,answer in enumerate([12,5,3,72],2):
         task(i,answer)
-        page.get_by_role('button',name='Выбрать луч',exact=True).click()
-        page.locator(f'[data-slot=slot0{i}]').click()
+        if i==2:
+            # Drag the ray's measured anchor from tray to board (same normalized frame).
+            preview=page.locator('.fb-preview').bounding_box()
+            board=page.locator('.fb-board').bounding_box()
+            ax,ay=.79,.445
+            start=(preview['x']+ax*preview['width'],preview['y']+ay*preview['height'])
+            end=(board['x']+ax*board['width'],board['y']+ay*board['height'])
+            page.mouse.move(*start)
+            page.mouse.down()
+            page.mouse.move(*end,steps=12)
+            page.mouse.up()
+            assert '2 / 5' in page.locator('.fb-count').inner_text()
+        else:
+            page.get_by_role('button',name='Выбрать луч',exact=True).click()
+            page.locator(f'[data-slot=slot0{i}]').click()
     assert '5 / 5' in page.locator('.fb-count').inner_text()
     assert 'Сертификат новогодней звезды' in page.locator('#demo-result').inner_text()
     page.reload()

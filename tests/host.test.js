@@ -24,6 +24,7 @@ test('preview and dev gate reject commits, imported progress and reopening simul
  const preview=read('data/lesson.json'),a=actions[0];
  const {h:p}=await make({b:preview});p.start();
  assert.equal(solve(p,a).status,'cancelled');
+ const previewApi=p.bind('bayun',{request(){throw Error('preview must not open a task')},feedback(){},render(){}});assert.equal((await previewApi.requestTask(a.taskId)).status,'cancelled');
  assert.equal(p.commit('bayun',a.actionId,a.expectedPayload).reason,'preview');
  assert(!p.canExit());assert(!p.approve().ok);assert(!p.navigate('auka').ok);
  const {h:d,disk}=await make({config:{allowProgress:false,allowTasks:true}});d.start();

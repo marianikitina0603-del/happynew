@@ -41,7 +41,7 @@ def btn(page,text):return page.get_by_role('button',name=text,exact=True)
 def state(page):
  d=page.evaluate('readDisk()')['disk'];ss=[json.loads(v) for k,v in d.items() if k.startswith('happynew:grade6-common-fractions-60:1:1:')];return ss[-1]
 def solve(page,t,wrong=False):
- expect(page.locator('#modal-title')).to_contain_text(t['id']);form=page.locator('#modal-body form');typ=t['type']
+ expect(page.locator('#modal-title')).to_have_text('Служебная проверка знаний');form=page.locator('#modal-body form');expect(form).to_have_attribute('data-task-id',t['id']);typ=t['type']
  if t['id']=='bayun-02':
   f=form.locator('.math-statement .math-fraction');expect(f).to_have_count(1);expect(f.locator('.math-numerator')).to_have_text('4 × 5');expect(f.locator('.math-denominator')).to_have_text('15 × 6');assert f.locator('.math-numerator').bounding_box()['y'] < f.locator('.math-denominator').bounding_box()['y'];btn(page,'Показать решение').click();expect(form.locator('[role=status] .math-fraction')).to_have_count(3);print('PASS stacked fractions in task and solution',flush=True)
  if t['id']=='bayun-03':

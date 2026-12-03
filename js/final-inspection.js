@@ -36,13 +36,13 @@ export function renderFinal(root,{host,story,registry,muted,createScore=createMu
    if(k==='route'){for(const [i,{n,line}] of routeNodes.entries()){n.classList.add('fi-on');line.classList.add('fi-on');live.textContent=`Маршрут: ${i+1}/5 · ${registry.signLabels[n.dataset.sign]}`;await visualFrame(signal);await delay(short?100:350,signal)}}
    if(k==='music'){const result=host.derived.results.solovey;if(result.musicPresetId!==MUSIC_PRESET_ID)throw Error('Неверная партитура');music.setChannels(result.activeChannels);music.setMute(muted());if(!music.muted)void music.play();for(let i=0;i<LOOP_BEATS;i++){const notes=notesForBeat(i,result.activeChannels); // per-channel visual rhythm uses the original score's beat schedule
      for(const {id,n} of musicNodes){const q=i%4;const pulse=id==='trumpet'||id==='drum'||id==='smallbells'&&(q===1||q===3)||id==='bigbell'&&q===0||id==='resonator'&&(q===0||q===2);n.classList.toggle('fi-playing',pulse);n.classList.add('fi-on')}
-     live.textContent=`Партитура: такт ${Math.floor(i/4)+1}/8, доля ${i%4+1}/4 · ${notes.length} нот`;await visualFrame(signal);await delay(BEAT*1000,signal)}music.stop();for(const {n} of musicNodes)n.classList.remove('fi-playing')}
+     live.textContent='Звучит праздничная мелодия…';await visualFrame(signal);await delay(BEAT*1000,signal)}music.stop();for(const {n} of musicNodes)n.classList.remove('fi-playing')}
    if(k==='star'){if(host.derived.results.firebird.placedRays.length!==5)throw Error('Не хватает лучей');st.classList.add('fi-on');live.textContent='Звезда установлена: 5/5 лучей';await visualFrame(signal);await delay(short?150:700,signal)}
    if(k==='gifts'){for(const [i,n] of giftNodes.entries()){n.classList.add('fi-on');live.textContent=`Опись: ${i+1}/5 · ${giftNames[n.dataset.gift]}`;await visualFrame(signal);await delay(short?100:300,signal)}}
    if(document.hidden||document.querySelector('dialog[open]'))throw Error('Осмотр прерван: вернитесь к поляне и повторите.');
    if(!canInspect(k)||keyOf(k)!==before)throw Error('Результат изменился. Повторите проверку.');
    const already=host.derived.checks.includes(k);const result=host.inspect(k);if(!result.ok)throw Error('Ведомство не подтвердило осмотр');message(host.unsaved?'Осмотр выполнен. Изменения не сохранены.':story.inspection[CHECKS.indexOf(k)][1]);refresh(true);if(!already&&k!=='music')sound('finale.'+k+'_check');
-  }catch(e){if(!signal.aborted){live.textContent=String(e.message);message('Осмотр не зачтён: '+e.message);if(!host.canExit())goMap()}}
+  }catch(e){if(!signal.aborted){console.warn('[happynew] Осмотр не зачтён',e);live.textContent='Не удалось завершить осмотр. Попробуйте ещё раз.';if(!host.canExit())goMap()}}
   finally{music.stop();busy=false;if(!disposed)updateButtons()}
  }
  for(const k of CHECKS)buttons[k]=add(labels[k]+(d.checks.includes(k)?' ✓':''),()=>void inspect(k),d.checks.includes(k));

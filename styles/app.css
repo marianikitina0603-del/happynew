@@ -94,3 +94,6 @@ header h1{font-size:clamp(1.6rem,3.2vw,2.4rem)}
 .inventory-art .missing{filter:none;max-width:100%;font-size:.72rem;overflow-wrap:anywhere}
 .inventory-badge.missing{display:none}
 @media(max-width:500px){.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.inventory-card{padding:.35rem .3rem .5rem}.inventory-art{height:92px}.inventory-name{font-size:.82rem}}
+
+/* Feedback for settings and teacher actions stays inside the relevant dialog. */
+.admin-feedback{margin:.5rem 0;color:#75421e;font-weight:600;line-height:1.35}

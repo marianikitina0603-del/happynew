@@ -31,7 +31,7 @@ const button=(txt,cls,fn)=>{const b=el('button',cls,txt);b.type='button';b.addEv
 function layer(path,cls,fallback){
  const n=el('span','sv-layer '+cls),im=el('img');im.alt='';im.draggable=false;
  const fb=el('span','sv-fallback',fallback);fb.hidden=true;
- im.addEventListener('error',()=>{im.hidden=true;fb.hidden=false;n.title='Ресурс недоступен: '+path;console.warn('Соловей: ресурс недоступен',path);},{once:true});
+ im.addEventListener('error',()=>{im.hidden=true;fb.hidden=false;console.warn('Соловей: ресурс недоступен',path);},{once:true});
  n.append(im,fb);im.src=new URL(path,rootURL).href;return n;
 }
 export function mount(root,config,savedState,api){

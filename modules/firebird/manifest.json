@@ -3,7 +3,6 @@
   "version": "1.4",
   "entry": "module.js",
   "stylesheet": "module.css",
-  "demo": "demo.html",
   "rewardId": "starCertificate",
   "starMasterAsset": "assets/props/firebird_star_master.webp",
   "tasks": [
@@ -75,21 +74,5 @@
       1254,
       1254
     ]
-  },
-  "demoDependencies": [
-    "modules/firebird/demo.js",
-    "modules/firebird/demo-host.js",
-    "modules/firebird/demo-lesson.json",
-    "js/tasks.js",
-    "data/lesson.schema.json",
-    "data/actions.json"
-  ],
-  "tests": [
-    "modules/firebird/tests.mjs",
-    "modules/firebird/browser-test.py",
-    "modules/firebird/TESTS.md",
-    "modules/firebird/split-star.py",
-    "modules/firebird/tests-host.mjs",
-    "modules/firebird/alpha-audit.py"
-  ]
+  }
 }

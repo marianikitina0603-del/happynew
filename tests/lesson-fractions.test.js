@@ -43,5 +43,5 @@ test('fractions r1: reload, repair, import and cross-bank isolation',async()=>{
  assert(repaired.navigate('auka').ok);assert(repaired.commit('auka','edge02',actions[6].expectedPayload).ok);assert.equal(repaired.derived.commits,25);
  const raw=full.export(),old=full.state.sessionId;assert(full.import(raw).ok);assert.notEqual(full.state.sessionId,old);assert.equal(full.derived.commits,25);
  assert(!full.import({...raw,lessonRevision:2}).ok);assert(!full.import({...raw,bankHash:'0'.repeat(64)}).ok);
- const preview=read('data/lesson.json'),p=make({b:preview,h:await bankHash(preview)});assert.equal(preview.lessonId,'foundation-preview');assert(!p.import(raw).ok);assert(!full.import(p.export()).ok);
+ const preview=read('data/lessons/foundation-preview/r1/lesson.json'),p=make({b:preview,h:await bankHash(preview)});assert.equal(preview.lessonId,'foundation-preview');assert(!p.import(raw).ok);assert(!full.import(p.export()).ok);
 });

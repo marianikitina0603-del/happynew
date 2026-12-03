@@ -3,7 +3,6 @@
   "version": "1.4",
   "entry": "module.js",
   "stylesheet": "module.css",
-  "demo": "demo.html",
   "rewardId": "inventory",
   "tasks": [
     "koschei-01",
@@ -30,20 +29,5 @@
     "assets/props/gift_tablecloth.webp",
     "assets/props/gift_boots.webp",
     "assets/props/gift_yarn.webp"
-  ],
-  "demoDependencies": [
-    "modules/koschei/demo.js",
-    "modules/koschei/demo-host.js",
-    "modules/koschei/demo-lesson.json",
-    "js/tasks.js",
-    "js/host.js",
-    "js/storage.js",
-    "data/lesson.schema.json",
-    "data/actions.json"
-  ],
-  "tests": [
-    "modules/koschei/tests.mjs",
-    "modules/koschei/browser-test.py",
-    "modules/koschei/TESTS.md"
   ]
 }

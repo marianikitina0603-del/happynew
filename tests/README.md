@@ -4,3 +4,6 @@
 
 ## Основа v1.4
 `npm test` — 21/21 PASS (Node 22): все типы, полный канонический маршрут host, payload, сессии, teacherReview, repair, блокировки. `python tests/browser.py` — тест интерфейса, Chromium заблокирован; см. browser-results.txt. Это не полный прогон игры с мини-играми.
+
+## Production v1.4
+`npm test` и отдельные модульные команды проверяют ядро. `python tests/foundation-browser.py` выполняет полный нативный маршрут по существующему CI URL (или `HAPPYNEW_URL`), 25+25, repair, reload и четыре осмотра. Требуется Playwright Chromium; используются только синтетические сессии. Результат нативного CI не считать успешным до фактического завершения.

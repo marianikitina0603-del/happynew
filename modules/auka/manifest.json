@@ -3,7 +3,6 @@
   "version": "1.4",
   "entry": "module.js",
   "stylesheet": "module.css",
-  "demo": "demo.html",
   "rewardId": "route",
   "tasks": [
     "auka-01",
@@ -30,20 +29,5 @@
     "assets/props/auka_marker.webp",
     "assets/props/auka_sign.webp",
     "assets/props/auka_lantern.webp"
-  ],
-  "demoDependencies": [
-    "modules/auka/demo.js",
-    "modules/auka/demo-host.js",
-    "modules/auka/demo-lesson.json",
-    "js/tasks.js",
-    "data/actions.json",
-    "data/lesson.schema.json"
-  ],
-  "tests": [
-    "modules/auka/tests.mjs",
-    "modules/auka/tests-core.mjs",
-    "modules/auka/tests-host.mjs",
-    "modules/auka/browser-test.py",
-    "modules/auka/TESTS.md"
   ]
 }

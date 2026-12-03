@@ -1,146 +1,121 @@
-"""Browser regression of the unconnected v1.4 foundation, not real mini-games."""
-import json
-import os
-import re
+"""Production HTTP-origin regression, real ES modules, WebCrypto and localStorage.
+The existing CI starts the nested static server before running this file.
+Only synthetic QA sessions are used. No production mutation.
+"""
+import json,os,sys,tempfile
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright,expect
+ROOT=Path(__file__).resolve().parents[1]
+HERE=Path(tempfile.mkdtemp(prefix='happynew-qa-'))
+ROOMS=['bayun','auka','solovey','firebird','koschei']
+REG=json.loads((ROOT/'data/actions.json').read_text()); BANK=json.loads((ROOT/'data/lesson.json').read_text()); STORY=json.loads((ROOT/'data/story.json').read_text()); MAN={r:json.loads((ROOT/f'modules/{r}/manifest.json').read_text()) for r in ROOMS}
+URL=os.environ.get('HAPPYNEW_URL','http://127.0.0.1:8765/happynew/')
+BASE=urlparse(URL).path.rstrip('/')+'/'
+COMMON=[p for p in STORY['assets'] if p.startswith('assets/characters/') or p in ['assets/bg/intro_hut.webp','assets/bg/hut_plan.webp','assets/props/letter.webp','assets/props/hut_key.webp','assets/props/rulebook.webp'] or p in [r['decor'] for r in STORY['rooms']]]
+ALL_ASSETS=set(COMMON+STORY['assets']+sum([m['assets'] for m in MAN.values()],[]));
+def launch_page(browser,disk=None,session=None,viewport=None,paths=None):
+ page=browser.new_page(viewport=viewport or {'width':1280,'height':1000},has_touch=True,reduced_motion='reduce')
+ page.set_default_timeout(10000);page.fixture_errors=[];page.on('pageerror',lambda e:page.fixture_errors.append(str(e)))
+ # For restore/damage tests only: inject saved synthetic QA snapshots into a fresh browser context.
+ # Native storage, fetch, ES modules, WebCrypto and image decoding are used for the normal journey.
+ seed=json.dumps({'disk':disk or {},'session':session or {}})
+ page.add_init_script('''(()=>{const seed='''+seed+''';if(!sessionStorage.getItem('qa-native-seeded')){for(const [k,v] of Object.entries(seed.disk))localStorage.setItem(k,v);for(const [k,v] of Object.entries(seed.session))sessionStorage.setItem(k,v);sessionStorage.setItem('qa-native-seeded','1')}window.readDisk=()=>({disk:Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])),session:Object.fromEntries(Object.keys(sessionStorage).map(k=>[k,sessionStorage.getItem(k)]))});const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.failStorage&&this===localStorage)throw Error('QA storage failure');return set.call(this,k,v)}})();''')
+ if paths is not None:
+  def resource(route):
+   path=urlparse(route.request.url).path
+   key=path[len(BASE):] if path.startswith(BASE) else path.lstrip('/')
+   if key not in paths:route.abort()
+   else:route.continue_()
+  page.route('**/assets/**',resource)
+ page.goto(URL,wait_until='load');return page
 
-BASE=os.environ.get("FOUNDATION_URL","http://127.0.0.1:8765/happynew/index.html")
-def open_intro(page,url):
-    page.goto(url,wait_until="domcontentloaded")
-    expect(page.locator("#app h2")).to_have_text("Вестибюль",timeout=15000)
-    expect(page.locator("#modal")).to_be_visible(timeout=15000)
-    expect(page.locator("#modal-title")).to_have_text("Письмо Яги")
-def close(page):
-    page.locator("#modal-close").click()
-    expect(page.locator("#modal")).to_be_hidden()
-def start(page):
-    page.get_by_role("button",name="Приступить к обязанностям",exact=True).click()
-    expect(page.locator("#modal")).to_be_visible()
-    close(page)
-    expect(page.locator("#module-root")).to_be_visible()
-def toolbar(page,name):
-    return page.locator("#toolbar").get_by_role("button",name=name,exact=True)
-def export_snapshot(page):
-    toolbar(page,"Настройки").click()
-    with page.expect_download() as downloaded:
-        page.get_by_role("button",name="Экспорт снимка в памяти").click()
-    result=json.loads(Path(downloaded.value.path()).read_text())
-    close(page)
-    return result
-def assert_door_locked(page):
-    expect(page.get_by_role("button",name=re.compile("Картографическая.*закрыта"))).to_be_disabled()
-    expect(page.get_by_role("button",name="Наружная дверь — праздничная поляна")).to_be_disabled()
-def status(page,text):
-    expect(page.locator("#status")).to_contain_text(text)
-def dev_answer(page):
-    page.get_by_role("button",name="bayun-01 · проверка окна задачи").click()
-    expect(page.locator("#modal")).to_be_visible()
-    page.get_by_role("textbox",name="Ответ").fill("24")
-    page.get_by_role("button",name="Проверить",exact=True).click()
-    expect(page.locator("#modal")).to_be_hidden()
-    status(page,"1/25 задач · 0/25 действий")
+def restart(browser,page,paths=None,viewport=None):
+ assert not page.fixture_errors,page.fixture_errors
+ page.reload(wait_until='load');expect(page.locator('#status')).to_contain_text('/25');close_story(page);return page
 
-with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True)
-    desktop=browser.new_context(viewport={"width":1280,"height":800},reduced_motion="reduce",accept_downloads=True)
-    desktop.add_init_script("""window.__audioCreated=0;const Native=window.AudioContext;if(Native)window.AudioContext=class extends Native{constructor(...a){super(...a);window.__audioCreated++}}""")
-    page=desktop.new_page()
-    errors=[];urls=[]
-    page.on("pageerror",lambda e:errors.append(str(e)))
-    page.on("request",lambda r:urls.append(r.url))
-    open_intro(page,BASE)
-    expect(page.locator(".story-speaker")).to_have_text("Событие")
-    expect(page.locator(".story-text")).to_contain_text("Игрок уже в вестибюле")
-    page.get_by_role("button",name="Далее",exact=True).click()
-    expect(page.locator(".story-speaker")).to_have_text("Яга")
-    page.get_by_role("button",name="Далее",exact=True).click()
-    expect(page.locator(".story-speaker")).to_have_text("Баюн")
-    close(page)
-    letter=page.locator("#app button").filter(has_text="Письмо Яги")
-    letter.focus();page.keyboard.press("Enter")
-    expect(page.locator("#modal")).to_be_visible()
-    page.keyboard.press("Escape");expect(page.locator("#modal")).to_be_hidden()
-    expect(letter).to_be_focused()
-    assert page.locator(".scene").evaluate("(e)=>getComputedStyle(e).aspectRatio")=="16 / 9"
-    assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
-    expect(page.get_by_role("button",name="Выйти на поляну")).to_be_disabled()
-    start(page)
-    expect(page.locator("#module-root")).to_contain_text("Модуль ещё не подключён")
-    assert page.get_by_role("button",name=re.compile("проверка окна задачи")).count()==0
-    assert not any("/modules/" in u for u in urls),urls
-    page.get_by_role("button",name="Диалог",exact=True).click()
-    expect(page.locator("#modal")).to_be_visible();close(page)
-    toolbar(page,"СМ-01").click()
-    expect(page.locator("#modal-body article p")).to_have_count(5)
-    close(page)
-    toolbar(page,"Настройки").click()
-    page.get_by_role("button",name="Включить звук",exact=True).click()
-    expect(page.locator("#modal")).to_be_hidden()
-    toolbar(page,"Настройки").click()
-    page.get_by_role("button",name="Выключить звук",exact=True).click()
-    expect(page.locator("#modal")).to_be_hidden()
-    assert page.evaluate("window.__audioCreated")==0
-    page.get_by_role("button",name="Вернуться к плану").click()
-    expect(page.locator("#app h2")).to_have_text("План избушки")
-    assert_door_locked(page)
-    page.reload();expect(page.locator("#app h2")).to_have_text("План избушки")
-    assert_door_locked(page)
-    page.set_viewport_size({"width":375,"height":700})
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    toolbar(page,"Устав").click()
-    expect(page.locator("#modal-body")).to_contain_text("Наступление Нового года")
-    page.keyboard.press("Escape");expect(page.locator("#modal")).to_be_hidden()
-    print("PASS: nested HTTP path, intro and dialogue, keyboard and focus, 16:9, production no mock/modules, map locks, reload, narrow layout, rulebook, SM-01, mute/no autoplay")
+def close_story(page):
+ page.wait_for_timeout(120)
+ if page.locator('dialog.story-dialog[open]').count():page.get_by_role('button',name='Пропустить',exact=True).click();expect(page.locator('dialog')).not_to_be_visible()
+def btn(page,text):return page.get_by_role('button',name=text,exact=True)
+def state(page):
+ d=page.evaluate('readDisk()')['disk'];ss=[json.loads(v) for k,v in d.items() if k.startswith('happynew:grade6-common-fractions-60:1:1:')];return ss[-1]
+def solve(page,t,wrong=False):
+ expect(page.locator('#modal-title')).to_contain_text(t['id']);form=page.locator('#modal-body form');typ=t['type']
+ if typ=='singleChoice':
+  if wrong:
+   form.locator(f'input[type=radio]:not([value="{t["answer"]}"])').first.check();btn(page,'Проверить').click();expect(page.locator('dialog')).to_be_visible()
+  form.locator(f'input[value="{t["answer"]}"]').check()
+ elif typ=='sequence':
+  if wrong:
+   for i,val in enumerate(reversed(t['answer'])):form.locator('select').nth(i).select_option(val)
+   btn(page,'Проверить').click();expect(page.locator('dialog')).to_be_visible()
+  for i,val in enumerate(t['answer']):form.locator('select').nth(i).select_option(val)
+ else:
+  field=form.locator('input:not([type=checkbox],[type=radio])')
+  if wrong:field.fill('99999');btn(page,'Проверить').click();expect(page.locator('dialog')).to_be_visible()
+  field.fill(t['answer'])
+ btn(page,'Проверить').click();expect(page.locator('dialog')).not_to_be_visible()
+def drag(page,source,target):
+ source.scroll_into_view_if_needed();target.scroll_into_view_if_needed();a=source.bounding_box();b=target.bounding_box();assert a and b;page.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2);page.mouse.down();page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2,steps=12);page.mouse.up()
+def run():
+ with sync_playwright() as p:
+  b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);btn(page,'Приступить к обязанностям').click();close_story(page)
+  for ri,r in enumerate(ROOMS):
+   if ri:
+    btn(page,'План').click();page.locator('.room-grid button').nth(ri).click();close_story(page)
+   for i,t in enumerate(BANK['locations'][ri]['tasks'],1):
+    n=f'{i:02}';a=REG['actions'][ri*5+i-1];pl=a['expectedPayload'];sel={'bayun':f'#{t["id"]} .by-open','auka':f'[data-task="{t["id"]}"]','solovey':f'[data-task="{t["id"]}"]','firebird':f'[data-task="{t["id"]}"]','koschei':f'#chest{n}'}[r];page.locator(sel).click();solve(page,t,i==1);page.wait_for_timeout(100)
+    if i==1:
+     assert state(page)['taskStates'][t['id']]['status']=='solved';page=restart(b,page);assert state(page)['taskStates'][t['id']]['status']=='solved';print('PASS DOM reopen solved',r,flush=True)
+    if r=='bayun':
+     page.locator(f'[data-field=field{n}]').click();
+     if i==1:
+      page=restart(b,page);assert state(page)['sceneStates']['bayun']['fieldId']=='field01';print('PASS reopen filled document field',flush=True)
+     if i==1:page.locator('[data-stamp=verified]').click();page.locator(f'[data-target=field{n}]').click();assert len(state(page)['completedActions'])==0
+     if i==2:
+      page.set_viewport_size({'width':1440,'height':1200});drag(page,page.locator(f'[data-stamp={pl["stampId"]}]'),page.locator(f'[data-target=field{n}]'));print('PASS actual mouse drag',flush=True)
+     else:
+      page.locator(f'[data-stamp={pl["stampId"]}]').click();page.locator(f'[data-target=field{n}]').press('Enter')
+    elif r=='auka':
+     page.locator(f'[data-ref-node={pl["from"]}]').click();page.locator(f'[data-ref-node={pl["to"]}]').click();
+     if i==1:
+      page=restart(b,page);assert state(page)['sceneStates']['auka']['pendingTo']=='P1';print('PASS reopen selected route segment',flush=True)
+     if i==1:page.locator(f'[data-sign]:not([data-sign={pl["signId"]}])').click();assert state(page)['taskStates'][t['id']]['status']=='solved'
+     page.locator(f'[data-sign={pl["signId"]}]').click()
+    elif r=='solovey':
+     if i==1:page.locator('.sv-option').first.click();assert page.locator(f'[data-action={a["actionId"]}]').is_disabled()
+     page.locator(f'[data-setting={pl["settingId"]}]').click();
+     if i==1:
+      page=restart(b,page);assert state(page)['sceneStates']['solovey']['pendingSettingId']==pl['settingId'];print('PASS reopen selected musical setting',flush=True)
+     page.locator(f'[data-action={a["actionId"]}]').click()
+    elif r=='firebird':
+     btn(page,'Выбрать луч').click()
+     if i==1:page.locator('[data-slot=slot02]').tap();page.locator('[data-slot=slot03]').tap();expect(page.locator('[data-slot=slot01]')).to_have_class(__import__('re').compile('fb-strong'))
+     if i==1:
+      page=restart(b,page);expect(page.locator('[data-slot=slot01]')).to_have_class(__import__('re').compile('fb-strong'));print('PASS reopen ray hint',flush=True)
+     page.locator(f'[data-slot=slot{n}]').tap()
+    else:
+     page.locator(sel).click();
+     if i==1:
+      page=restart(b,page);expect(page.locator('.ko-item')).to_be_visible();print('PASS reopen opened chest',flush=True)
+     page.locator('.ko-item').tap()
+     if i==1:page.locator('#case02').tap();assert len(state(page)['completedActions'])==20
+     page.locator(f'#case{n}').press('Enter')
+    expect(page.locator('#status')).to_contain_text(f'{ri*5+i}/25 действий');assert len(state(page)['completedActions'])==ri*5+i;print('PASS DOM',r,n,flush=True)
+   close_story(page)
+   if ri==4:
+    page=restart(b,page);expect(btn(page,'Утвердить дело')).to_be_visible();print('PASS reopen after last commit',flush=True)
+  btn(page,'Утвердить дело').click();btn(page,'Поставить печать «Утверждено»').click();close_story(page);btn(page,'План').click();btn(page,'Наружная дверь — праздничная поляна').click();close_story(page)
+  expect(page.locator('.fi-lantern')).to_have_count(5);expect(page.locator('.fi-instrument')).to_have_count(5);expect(page.locator('.fi-case')).to_have_count(5);expect(page.locator('.fi-contents')).to_contain_text('Скатерть-самобранка');expect(page.locator('.fi-contents')).to_contain_text('Согласованное сопровождение');final_snapshot=page.evaluate('readDisk()');page.screenshot(path=str(HERE/'final-before.png'));
+  page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');page.screenshot(path=str(HERE/'final-mobile.png'));page.set_viewport_size({'width':1280,'height':1000});print('PASS resize and 390px no horizontal overflow',flush=True)
+  for k,label in [('route','Указатель'),('music','Музыкальная беседка'),('star','Ёлка'),('gifts','Витрины')]:
+   btn(page,label).click();assert not state(page)['inspectionChecks'][k];expect(btn(page,label+' ✓')).to_be_visible(timeout=35000);assert state(page)['inspectionChecks'][k];print('PASS inspection',k,flush=True)
+  btn(page,'Подписать итоговый акт').click();close_story(page);assert state(page)['finalActSigned'];btn(page,'Почётный мастер новогодних чудес').click();expect(page.locator('#modal-title')).to_contain_text('Почётный мастер');print('PASS 25+25, 4 inspections, final certificate',flush=True);assert not page.fixture_errors,page.fixture_errors;page.locator('#modal-close').click();page.screenshot(path=str(HERE/'final-after.png'));
+  finished=page.evaluate('readDisk()');page=restart(b,page);assert state(page)['finalActSigned'];btn(page,'План').click();page.locator('.room-grid button').first.click();close_story(page);assert page.locator('.by-open').first.is_disabled();assert len(state(page)['completedActions'])==25;print('PASS reopen final and read-only room',flush=True);assert not page.fixture_errors,page.fixture_errors;page.close();
+  import copy
+  damaged=copy.deepcopy(finished);key=next(k for k in damaged['disk'] if k.startswith('happynew:grade6-common-fractions-60:1:1:'));raw=json.loads(damaged['disk'][key]);del raw['completedActions']['edge02'];damaged['disk'][key]=json.dumps(raw);repair=launch_page(b,**damaged);close_story(repair);expect(repair.locator('#status')).to_contain_text('24/25 действий');repair.locator('.room-grid button').nth(1).click();close_story(repair);expect(repair.locator('.au-count, .au-counter')).to_contain_text('4') if repair.locator('.au-count, .au-counter').count() else None;assert state(repair)['taskStates']['auka-02']['status']=='solved';repair.locator('[data-ref-node=P1]').click();repair.locator('[data-ref-node=P2]').click();repair.locator('[data-sign=sign02]').click();expect(repair.locator('#status')).to_contain_text('25/25 действий');sr=state(repair);assert not sr['approvedCase'] and not sr['finalActSigned'] and sr['inspectionChecks']=={'route':False,'music':True,'star':True,'gifts':True};close_story(repair);btn(repair,'План').click();repair.locator('.room-grid button').nth(4).click();close_story(repair);btn(repair,'Утвердить дело').click();btn(repair,'Поставить печать «Утверждено»').click();close_story(repair);btn(repair,'План').click();btn(repair,'Наружная дверь — праздничная поляна').click();close_story(repair);assert btn(repair,'Музыкальная беседка ✓').is_disabled();btn(repair,'Указатель').click();expect(btn(repair,'Указатель ✓')).to_be_visible(timeout=5000);btn(repair,'Подписать итоговый акт').click();close_story(repair);assert state(repair)['finalActSigned'];assert not repair.fixture_errors,repair.fixture_errors;print('PASS UI repair edge02 only, three checks preserved, reapproval and reinspection',flush=True);repair.close();
+  missing=launch_page(b,**final_snapshot,paths=ALL_ASSETS-{'assets/props/firebird_star_master.webp'});close_story(missing);btn(missing,'Ёлка').click();expect(missing.locator('.fi-live')).to_contain_text('Не загружен ресурс');assert not state(missing)['inspectionChecks']['star'];assert not missing.fixture_errors,missing.fixture_errors;print('PASS missing final master refuses inspection',flush=True);missing.close();
+  failed=launch_page(b,paths=set(COMMON+MAN['bayun']['assets'])-{'assets/props/bayun_stamp.webp'});close_story(failed);btn(failed,'Приступить к обязанностям').click();close_story(failed);failed.locator('#bayun-01 .by-open').click();failed.evaluate('window.failStorage=true');solve(failed,BANK['locations'][0]['tasks'][0]);expect(failed.locator('#status')).to_contain_text('Изменения не сохранены');assert state(failed)['taskStates']['bayun-01']['status']!='solved';expect(failed.locator('[data-field=field01]')).to_be_visible();failed.locator('[data-field=field01]').click();failed.locator('[data-stamp=registered]').click();failed.locator('[data-target=field01]').click();expect(failed.locator('#status')).to_contain_text('1/25 действий');assert len(state(failed)['completedActions'])==0;print('PASS missing stamp fallback + storage failure preserves disk and memory progress',flush=True);assert not failed.fixture_errors,failed.fixture_errors;failed.close();b.close()
 
-    page.set_viewport_size({"width":1280,"height":800})
-    open_intro(page,BASE+"?mode=dev");close(page);start(page)
-    expect(page.locator("#module-root")).to_contain_text("DEV")
-    page.get_by_role("button",name="bayun-02 · проверка окна задачи").click()
-    expect(page.locator("#modal")).to_be_hidden()
-    page.get_by_role("button",name="bayun-01 · проверка окна задачи").click()
-    expect(page.locator("#modal")).to_be_visible()
-    answer=page.get_by_role("textbox",name="Ответ")
-    answer.fill("23");page.get_by_role("button",name="Проверить",exact=True).click()
-    expect(page.locator("#modal")).to_be_visible()
-    expect(page.locator("#modal-body")).to_contain_text("Проверьте ответ")
-    answer.fill("24");page.get_by_role("button",name="Проверить",exact=True).click()
-    expect(page.locator("#modal")).to_be_hidden()
-    status(page,"1/25 задач · 0/25 действий")
-    snapshot=export_snapshot(page)
-    assert snapshot["completedActions"]=={} and not snapshot["approvedCase"]
-    assert snapshot["taskStates"]["bayun-01"]["status"]=="solved"
-    page.reload();status(page,"1/25 задач · 0/25 действий")
-    page.get_by_role("button",name="Вернуться к плану").click();assert_door_locked(page)
-    page.goto(BASE);status(page,"0/25 задач · 0/25 действий")
-    assert_door_locked(page)
-    assert not errors,errors
-    print("PASS: dev task, wrong/correct answer, export, reload, no commits, production/dev isolation")
-
-    touch=browser.new_context(viewport={"width":375,"height":740},is_mobile=True,has_touch=True,reduced_motion="reduce")
-    phone=touch.new_page()
-    phone.route("**/assets/bg/intro_hut.webp",lambda r:r.abort())
-    open_intro(phone,BASE);phone.locator("#modal-close").tap()
-    expect(phone.locator("#app .bg.missing")).to_be_visible()
-    phone.get_by_role("button",name="Приступить к обязанностям",exact=True).tap()
-    expect(phone.locator("#modal")).to_be_visible()
-    phone.locator("#modal-close").tap()
-    phone.get_by_role("button",name="Вернуться к плану").tap()
-    assert_door_locked(phone)
-    assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    toolbar(phone,"Настройки").tap()
-    phone.get_by_role("button",name="Диагностика ресурсов").tap()
-    expect(phone.locator("#modal-body")).to_contain_text("assets/bg/intro_hut.webp")
-    print("PASS: emulated touch, narrow viewport, missing asset fallback and diagnostic path")
-
-    blocked=browser.new_context(accept_downloads=True)
-    blocked.add_init_script("""Storage.prototype.setItem=function(){throw new DOMException('test quota','QuotaExceededError')}""")
-    page2=blocked.new_page()
-    open_intro(page2,BASE+"?mode=dev");close(page2);start(page2)
-    status(page2,"Изменения не сохранены")
-    dev_answer(page2);status(page2,"Изменения не сохранены")
-    memory=export_snapshot(page2)
-    assert memory["taskStates"]["bayun-01"]["status"]=="solved"
-    assert memory["completedActions"]=={}
-    print("PASS: browser storage failure, explicit unsaved status, export from memory")
-    browser.close()
+if __name__=='__main__':run()

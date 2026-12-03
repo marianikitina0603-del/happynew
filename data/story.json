@@ -236,5 +236,11 @@
     "assets/props/solovey_smallbells.webp",
     "assets/props/solovey_trumpet.webp"
   ],
-  "enabledModules": []
+  "enabledModules": [
+    "bayun",
+    "auka",
+    "solovey",
+    "firebird",
+    "koschei"
+  ]
 }

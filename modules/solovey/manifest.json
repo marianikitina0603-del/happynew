@@ -3,7 +3,6 @@
   "version": "1.4",
   "entry": "module.js",
   "stylesheet": "module.css",
-  "demo": "demo.html",
   "rewardId": "license",
   "musicPresetId": "newYearOriginal",
   "tasks": [
@@ -34,19 +33,5 @@
   ],
   "dependencies": [
     "modules/solovey/music.js"
-  ],
-  "demoDependencies": [
-    "modules/solovey/demo.js",
-    "modules/solovey/demo-host.js",
-    "modules/solovey/demo-lesson.json",
-    "js/tasks.js",
-    "data/actions.json",
-    "data/lesson.schema.json"
-  ],
-  "tests": [
-    "modules/solovey/tests.mjs",
-    "modules/solovey/tests-host.mjs",
-    "modules/solovey/browser-test.py",
-    "modules/solovey/TESTS.md"
   ]
 }

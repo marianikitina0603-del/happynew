@@ -52,10 +52,11 @@ export function mount(root,config,savedState,api){
  const audioStatus=el('span','sv-audio-status','Без звука');audioStatus.setAttribute('role','status');
  const music=createMusic({onStatus:s=>{if(!dead){audioStatus.textContent=s;updateAudio();}}});
  const controls=el('div','sv-audio');
- const mute=button('Включить звук','',()=>{music.setMute(!music.muted);updateAudio();});
+ const mute=button('Включить звук','',()=>{music.setMute(!music.muted);config.onMuteChange?.(music.muted);updateAudio();});
  const play=button('Слушать','',()=>{void music.play();});
  const stop=button('Стоп','',()=>music.stop());
  controls.append(mute,play,stop,audioStatus);
+ music.setMute(config.muted??true);
  function updateAudio(){mute.textContent=music.muted?'Включить звук':'Выключить звук';mute.setAttribute('aria-pressed',String(!music.muted));play.disabled=music.muted||!resultFor(state).activeChannels.length;stop.disabled=!music.playing&&!music.starting;}
  function say(m){notice=m;feedback.textContent=m;api.feedback(m);}
  function wrong(m){selectedWrong=null;hat.classList.remove('sv-shake');void hat.offsetWidth;hat.classList.add('sv-shake');say(m);draw();}

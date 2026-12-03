@@ -162,6 +162,26 @@ def check_room_panels(page,room):
   expect(page.locator('.ko-instruction')).to_be_visible()
   assert page.locator('.ko-panel').bounding_box()['y']>=page.locator(stage).bounding_box()['y']+page.locator(stage).bounding_box()['height']-1
  print('PASS no duplicate room panels',room,flush=True)
+def check_final_sign_positions(page):
+ old=page.viewport_size
+ for width in (1280,390):
+  page.set_viewport_size({'width':width,'height':1000})
+  signs=page.locator('.fi-signboard')
+  expect(signs).to_have_count(5)
+  assert signs.evaluate_all("""signs=>{
+   const stage=document.querySelector('.fi-stage').getBoundingClientRect();
+   const lamps=[...document.querySelectorAll('.fi-lantern>.fi-sprite')].map(e=>{
+    const b=e.getBoundingClientRect();
+    // The approved square lantern sprite occupies the middle half horizontally.
+    return {left:b.left+b.width*.25,right:b.right-b.width*.25,top:b.top,bottom:b.bottom};
+   });
+   const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
+   const boxes=signs.map(e=>e.getBoundingClientRect());
+   return boxes.every((b,i)=>b.left>=stage.left&&b.right<=stage.right&&b.top>=stage.top&&b.bottom<=stage.bottom&&
+     lamps.every(l=>!overlap(b,l))&&boxes.every((other,j)=>i===j||!overlap(b,other)));
+  }""")
+ page.set_viewport_size(old)
+ print('PASS final route signboards do not overlap lantern silhouettes or one another',flush=True)
 def run():
  with sync_playwright() as p:
   b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);expect(page.locator('#notice')).to_have_count(0);check_inventory(page,['key','rulebook']);btn(page,'Приступить к обязанностям').click();close_story(page)
@@ -246,7 +266,7 @@ def run():
    if ri==4:
     page=restart(b,page);expect(btn(page,'Утвердить дело')).to_be_visible();print('PASS reopen after last commit',flush=True)
   btn(page,'Утвердить дело').click();btn(page,'Поставить печать «Утверждено»').click();close_story(page);btn(page,'План').click();btn(page,'Наружная дверь — праздничная поляна').click();close_story(page)
-  expect(page.locator('.fi-lantern')).to_have_count(5);expect(page.locator('.fi-instrument')).to_have_count(5);expect(page.locator('.fi-case')).to_have_count(5);expect(page.locator('.fi-contents')).to_contain_text('Скатерть-самобранка');expect(page.locator('.fi-contents')).to_contain_text('Согласованное сопровождение');final_snapshot=page.evaluate('readDisk()');page.screenshot(path=str(HERE/'final-before.png'));
+  expect(page.locator('.fi-lantern')).to_have_count(5);check_final_sign_positions(page);expect(page.locator('.fi-instrument')).to_have_count(5);expect(page.locator('.fi-case')).to_have_count(5);expect(page.locator('.fi-contents')).to_contain_text('Скатерть-самобранка');expect(page.locator('.fi-contents')).to_contain_text('Согласованное сопровождение');final_snapshot=page.evaluate('readDisk()');page.screenshot(path=str(HERE/'final-before.png'));
   page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');page.screenshot(path=str(HERE/'final-mobile.png'));page.set_viewport_size({'width':1280,'height':1000});print('PASS resize and 390px no horizontal overflow',flush=True)
   for k,label in [('route','Указатель'),('music','Музыкальная беседка'),('star','Ёлка'),('gifts','Витрины')]:
    btn(page,label).click();assert not state(page)['inspectionChecks'][k];expect(btn(page,label+' ✓')).to_be_visible(timeout=35000);assert state(page)['inspectionChecks'][k];print('PASS inspection',k,flush=True)

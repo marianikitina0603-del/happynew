@@ -11,7 +11,7 @@ const el=(tag,cls='',text='')=>{const e=document.createElement(tag);e.className=
 function art(path,fallback,cls=''){const wrap=el('span','ko-art '+cls),img=el('img'),alt=el('span','ko-fallback',fallback);alt.hidden=true;img.alt='';img.draggable=false;img.addEventListener('error',()=>{img.hidden=true;alt.hidden=false},{once:true});wrap.append(img,alt);img.src=asset(path);return wrap}
 export function mount(root,config,savedState,api){
  validateConfig(config);
- let p=savedState,dead=false,busy=false,selected=null,drag=null,suppress=false,completed=false,message='',focusKey=null;
+ let p=savedState,dead=false,busy=false,selected=null,drag=null,suppress=false,completed=false,message='';
  const controller=new AbortController(),signal=controller.signal;
  const scene=el('section','ko-module');scene.setAttribute('aria-label','Временная сокровищница');
  const board=el('div','ko-board'),bg=art('assets/bg/koschei_room.webp','Временная сокровищница','ko-bg'),hero=art('assets/characters/koschei_idle.webp','Кощей','ko-hero');
@@ -36,13 +36,13 @@ export function mount(root,config,savedState,api){
    setBusy(true);
    try{const r=await api.requestTask(b.taskId);if(dead)return;if(r.status==='correct')feedback('Ответ принят. Теперь откройте сундук.');else if(r.status==='pendingTeacher')feedback('Ожидается подтверждение преподавателя.');else if(r.status==='incorrect')feedback('Ответ требует уточнения.');}
    catch{if(!dead)feedback('Не удалось открыть задачу. Повторите попытку.')}
-   finally{if(!dead)setBusy(false)}return;
+   finally{if(!dead){setBusy(false);if(current(config,p)===b&&p.taskStates?.[b.taskId]?.status!=='pendingTeacher')buttons.get(b.chestId)?.focus({preventScroll:true})}}return;
   }
   if(st!=='solved')return;
   if(p.sceneState?.openedChestId===b.chestId&&p.sceneState?.pendingGiftId===b.giftId){feedback('Сундук уже открыт. Подарок находится в лотке.');return}
   setBusy(true);
   try{const r=api.saveSceneState({openedChestId:b.chestId,pendingGiftId:b.giftId});if(r.ok)feedback('Подарок в лотке. Выберите его и подходящую витрину.');else feedback('Не удалось открыть сундук. Повторите попытку.')}
-  finally{if(!dead)setBusy(false)}
+  finally{if(!dead){setBusy(false);if(p.sceneState?.pendingGiftId===b.giftId)item.focus({preventScroll:true})}}
  }
  function choose(giftId){if(dead||busy||p.sceneState?.pendingGiftId!==giftId)return;selected=giftId;feedback('Подарок выбран. Укажите витрину.');draw()}
  function drop(caseId,giftId=selected){
@@ -50,7 +50,7 @@ export function mount(root,config,savedState,api){
   if(!r.ok){feedback(r.reason);draw();return}
   setBusy(true);
   try{const outcome=api.commitAction(r.actionId,r.payload);if(outcome.ok||outcome.reason==='alreadyCommitted'){selected=null;feedback('Предмет учтён.');}else feedback('Действие не принято. Подарок остался в лотке.')}
-  finally{if(!dead)setBusy(false)}
+  finally{if(!dead){setBusy(false);const next=current(config,p);if(next&&p.sceneState?.pendingGiftId) item.focus({preventScroll:true});else if(next)buttons.get(next.chestId)?.focus({preventScroll:true});}}
  }
  for(const [i,b] of ROWS.entries()){
   const c=button(b.chestId,'ko-chest');c.id=b.chestId;c.dataset.task=b.taskId;c.addEventListener('click',()=>chestClick(b),{signal});chests.append(c);buttons.set(b.chestId,c);
@@ -62,7 +62,7 @@ export function mount(root,config,savedState,api){
  item.addEventListener('pointerdown',e=>{if(dead||busy||!e.isPrimary||e.button!==0||!p.sceneState?.pendingGiftId)return;suppress=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,giftId:p.sceneState.pendingGiftId,ghost:null};item.setPointerCapture(e.pointerId)},{signal});
  item.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.ghost&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.ghost=item.cloneNode(true);drag.ghost.removeAttribute('id');drag.ghost.removeAttribute('data-focus');drag.ghost.classList.add('ko-ghost');drag.ghost.setAttribute('aria-hidden','true');drag.ghost.tabIndex=-1;scene.append(drag.ghost)}if(drag.ghost){drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px'}},{signal});
  item.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const moved=!!drag.ghost,gift=drag.giftId;cancelDrag();if(!moved)return;suppress=true;e.preventDefault();selected=gift;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-case]');if(target&&scene.contains(target))drop(target.dataset.case,gift);else{feedback('Подарок возвращён в лоток.');draw()}},{signal});
- for(const type of ['pointercancel','lostpointercapture'])item.addEventListener(type,()=>{cancelDrag();suppress=false},{signal});
+ item.addEventListener('pointercancel',()=>{cancelDrag();suppress=false},{signal});item.addEventListener('lostpointercapture',()=>{if(drag){cancelDrag();suppress=false}},{signal});
  scene.addEventListener('keydown',e=>{if(e.key==='Escape'){cancelDrag();selected=null;draw()}},{signal});
  function draw(){
   if(dead)return;const active=current(config,p),done=resultFor(p).inventoryRows.length;

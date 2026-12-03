@@ -32,7 +32,12 @@ with sync_playwright() as p:
             page.locator("#case01").tap()
             assert "занята" in page.locator(".ko-status").inner_text()
         if i==2:
-            page.locator(".ko-item").drag_to(page.locator("#case02"))
+            source=page.locator(".ko-item").bounding_box()
+            target=page.locator("#case02").bounding_box()
+            page.mouse.move(source["x"]+source["width"]/2,source["y"]+source["height"]/2)
+            page.mouse.down()
+            page.mouse.move(target["x"]+target["width"]/2,target["y"]+target["height"]/2,steps=12)
+            page.mouse.up()
         else:
             page.set_viewport_size({"width":650,"height":800})
             page.locator(f"#case0{i}").focus()

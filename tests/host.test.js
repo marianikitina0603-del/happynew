@@ -42,3 +42,49 @@ test('preview and dev gate reject commits, imported progress and reopening simul
  await assert.rejects(make({b:preview,snapshot:fake}),/Технический режим не принимает зачёт/);
  const empty=(await make({b:preview,snapshot:p.state})).h;assert.equal(empty.derived.commits,0);assert(!empty.canExit());
 });
+
+test('random Koschei queue preserves canonical triples, reload, import and single-action repair',async()=>{
+ const config={randomKoscheiOrder:true}, {h}=await make({config});
+ const order=h.state.koscheiOrder;
+ assert.deepEqual([...order].sort(),['case01','case02','case03','case04','case05']);
+ assert.notDeepEqual(order,[...order].sort());
+ h.start();
+ for(const r of ROOMS.slice(0,4)){assert(h.navigate(r).ok);for(const a of actions.filter(a=>a.roomId===r))doAction(h,a)}
+ assert(h.navigate('koschei').ok);
+ assert.deepEqual(h.moduleConfig('koschei').actionOrder,order);
+ const first=actions.find(a=>a.actionId===order[0]),second=actions.find(a=>a.actionId===order[1]);
+ assert.equal(solve(h,second).status,'cancelled');
+ assert.equal(solve(h,first).status,'correct');
+ assert(h.patch('koschei',{openedChestId:first.expectedPayload.chestId,pendingGiftId:first.expectedPayload.giftId}).ok);
+ let x=(await make({config,snapshot:h.state})).h;
+ assert.deepEqual(x.state.koscheiOrder,order);
+ assert.equal(x.projection('koschei').sceneState.pendingGiftId,first.expectedPayload.giftId);
+ assert(!x.commit('koschei',first.actionId,{...first.expectedPayload,giftId:second.expectedPayload.giftId}).ok);
+ assert(x.commit('koschei',first.actionId,first.expectedPayload).ok);
+ assert.deepEqual(x.derived.repair,[]);
+ assert(x.import(x.export()).ok);
+ assert.deepEqual(x.state.koscheiOrder,order);
+ for(const id of order.slice(1))doAction(x,actions.find(a=>a.actionId===id));
+ assert.equal(x.derived.commits,25);assert.equal(new Set(x.derived.results.koschei.placedGiftIds).size,5);
+ assert(x.complete('koschei',x.derived.results.koschei).ok);assert(x.approve().ok);
+ const damaged=copy(x.state);delete damaged.completedActions[order[1]];
+ x=(await make({config,snapshot:damaged})).h;
+ assert.deepEqual(x.derived.repair,[order[1]]);
+ assert(x.commit('koschei',second.actionId,second.expectedPayload).ok);
+ assert.equal(x.derived.commits,25);
+ const invalid=copy(x.state);invalid.koscheiOrder=Array(5).fill('case01');
+ assert(!x.import(invalid).ok);
+});
+test('legacy treasure sessions keep existing and started stages, shuffle only remaining unopened gifts',async()=>{
+ const {h}=await make();h.start();
+ for(const r of ROOMS.slice(0,4)){assert(h.navigate(r).ok);for(const a of actions.filter(a=>a.roomId===r))doAction(h,a)}
+ assert(h.navigate('koschei').ok);doAction(h,actions[20]);doAction(h,actions[21]);
+ assert.equal(solve(h,actions[22]).status,'correct');
+ assert(h.patch('koschei',{openedChestId:'chest03',pendingGiftId:'gift_tablecloth'}).ok);
+ const x=(await make({config:{randomKoscheiOrder:true},snapshot:h.state})).h;
+ assert.deepEqual(x.state.koscheiOrder,['case01','case02','case03','case05','case04']);
+ assert.equal(x.derived.commits,22);assert.equal(x.projection('koschei').sceneState.pendingGiftId,'gift_tablecloth');
+ assert(x.commit('koschei','case03',actions[22].expectedPayload).ok);
+ assert.equal(solve(x,actions[23]).status,'cancelled');doAction(x,actions[24]);doAction(x,actions[23]);
+ assert.equal(x.derived.commits,25);
+});

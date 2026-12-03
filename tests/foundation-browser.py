@@ -178,8 +178,14 @@ def run():
    print('PASS compact room caption',r,flush=True)
    check_room_panels(page,r)
    if r=='koschei':check_koschei_grounding(page)
-   for i,t in enumerate(BANK['locations'][ri]['tasks'],1):
-    n=f'{i:02}';a=REG['actions'][ri*5+i-1];pl=a['expectedPayload'];sel={'bayun':f'#{t["id"]} .by-open','auka':f'[data-task="{t["id"]}"]','solovey':f'[data-task="{t["id"]}"]','firebird':f'[data-task="{t["id"]}"]','koschei':f'#chest{n}'}[r];page.locator(sel).click();solve(page,t,i==1);page.wait_for_timeout(100)
+   room_tasks=BANK['locations'][ri]['tasks']
+   if r=='koschei':
+    order=state(page)['koscheiOrder']
+    assert sorted(order)==[f'case0{i}' for i in range(1,6)]
+    assert order!=sorted(order)
+    room_tasks=[next(t for t in room_tasks if t['actionId']==id) for id in order]
+   for i,t in enumerate(room_tasks,1):
+    a=next(a for a in REG['actions'] if a['taskId']==t['id']);n=t['id'][-2:];pl=a['expectedPayload'];sel={'bayun':f'#{t["id"]} .by-open','auka':f'[data-task="{t["id"]}"]','solovey':f'[data-task="{t["id"]}"]','firebird':f'[data-task="{t["id"]}"]','koschei':f'#chest{n}'}[r];page.locator(sel).click();solve(page,t,i==1);page.wait_for_timeout(100)
     if i==1:
      assert state(page)['taskStates'][t['id']]['status']=='solved';page=restart(b,page);assert state(page)['taskStates'][t['id']]['status']=='solved';print('PASS DOM reopen solved',r,flush=True)
     if r=='bayun':
@@ -230,8 +236,10 @@ def run():
      if i==1:
       page=restart(b,page);expect(page.locator('.ko-item')).to_be_visible();print('PASS reopen opened chest',flush=True)
      page.locator('.ko-item').tap()
-     if i==1:page.locator('#case02').tap();assert len(state(page)['completedActions'])==20
-     page.locator(f'#case{n}').press('Enter')
+     if i==1:
+      wrong_case=next(id for id in order if id!=pl['caseId']);page.locator('#'+wrong_case).tap();assert len(state(page)['completedActions'])==20
+      assert state(page)['koscheiOrder']==order
+     page.locator('#'+pl['caseId']).press('Enter')
     expect(page.locator('#status')).to_contain_text(f'{ri*5+i}/25 действий');assert len(state(page)['completedActions'])==ri*5+i;expect(page.locator('.room-caption-progress')).to_have_text(STORY['rooms'][ri]['hero']+f' · {i}/5');print('PASS DOM',r,n,flush=True)
    close_story(page)
    check_inventory(page,['key','rulebook']+ROOMS[:ri+1]+(['gift_apple','gift_mirror','gift_tablecloth','gift_boots','gift_yarn'] if ri==4 else []),mobile=ri==4)

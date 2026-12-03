@@ -1,0 +1,51 @@
+name: Firebird asset export and regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/firebird-verify.yml'
+permissions:
+  contents: write
+concurrency:
+  group: firebird-assets-main
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: |
+          python -m pip install 'Pillow>=11,<13' 'numpy>=2,<3' 'playwright>=1.50,<2'
+      - name: Export and verify six exact lossless layers
+        run: |
+          python modules/firebird/split-star.py
+          cat assets/props/firebird/geometry.json
+          ls -lh assets/props/firebird/*.webp
+      - name: Run JS module and Host regressions
+        run: |
+          node modules/firebird/tests.mjs
+          node modules/firebird/tests-host.mjs
+      - name: Commit only validated derived layers
+        run: |
+          git add assets/props/firebird/center.webp assets/props/firebird/ray0[1-5].webp assets/props/firebird/geometry.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Export pixel-verified Firebird layers from approved master"
+          git push origin HEAD:main
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Browser regression
+        run: |
+          python -m http.server 8000 > /tmp/firebird-http.log 2>&1 &
+          python modules/firebird/browser-test.py

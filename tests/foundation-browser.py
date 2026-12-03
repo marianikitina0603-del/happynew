@@ -125,6 +125,16 @@ def check_inventory(page,ids,mobile=False):
  page.locator('#modal-close').click()
  expect(page.locator('dialog')).not_to_be_visible()
  print('PASS illustrated inventory',len(ids),flush=True)
+def check_ui_revision(page,room):
+ # Entry, shell CSS and the dynamically mounted room CSS/JS must share one release key.
+ revision=page.locator('script[type=module][src*="js/app.js"]').evaluate("(e)=>new URL(e.src).searchParams.get('v')")
+ assert revision
+ assert page.locator('link[href*="styles/app.css"]').evaluate("(e)=>new URL(e.href).searchParams.get('v')")==revision
+ css=page.locator(f'link[href*="modules/{room}/module.css"]')
+ expect(css).to_have_count(1)
+ assert css.evaluate("(e)=>new URL(e.href).searchParams.get('v')")==revision
+ page.wait_for_function("""([room,revision])=>performance.getEntriesByType('resource').some(e=>{const u=new URL(e.name);return u.pathname.endsWith('/modules/'+room+'/module.js')&&u.searchParams.get('v')===revision})""",arg=[room,revision])
+ print('PASS versioned room JS and CSS',room,revision,flush=True)
 def run():
  with sync_playwright() as p:
   b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);check_inventory(page,['key','rulebook']);btn(page,'Приступить к обязанностям').click();close_story(page)
@@ -153,6 +163,7 @@ def run():
      else:
       page.locator(f'[data-stamp={pl["stampId"]}]').click();page.locator(f'[data-target=field{n}]').press('Enter')
     elif r=='auka':
+     if i==1:check_ui_revision(page,r)
      page.locator(f'[data-ref-node={pl["from"]}]').click();page.locator(f'[data-ref-node={pl["to"]}]').click();
      if i==1:
       page=restart(b,page);assert state(page)['sceneStates']['auka']['pendingTo']=='P1';print('PASS reopen selected route segment',flush=True)

@@ -7,6 +7,14 @@ import {renderMath,hasFraction} from './math-display.js';
 import {SceneAudio,withPresentationAudio} from './soundscape.js';
 import {parseDialogue,portraitFor} from './dialogue.js';
 import {inventoryEntries} from './inventory.js';
+// Presentation release, independent of the lesson revision and saved progress.
+// Version the dynamic room entry and stylesheet together to avoid stale cached UI.
+const uiRevision=new URL(import.meta.url).searchParams.get('v')||'20261203-04';
+function roomAsset(room,file){
+ const url=new URL('../modules/'+room+'/'+file,import.meta.url);
+ url.searchParams.set('v',uiRevision);
+ return url.href;
+}
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal'),body=$('#modal-body'),toolbar=$('#toolbar'),status=$('#status'),notice=$('#notice');
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const button=(text,fn,disabled=false)=>{const b=el('button',text);b.type='button';b.disabled=disabled;b.addEventListener('click',fn);return b};
@@ -133,9 +141,9 @@ function room(r){
 async function mountReal(slot,r,token){
  let link,instance;try{
  const manifest=manifests.get(r);if(!manifest)throw Error('Manifest не прошёл проверку');
- const loaded=await import('../modules/'+r+'/'+manifest.entry);
+ const loaded=await import(roomAsset(r,manifest.entry));
  if(epoch!==token||host.state.activeScene!==r||!slot.isConnected)return;if(typeof loaded.mount!=='function')throw Error('Нет mount');
- link=document.createElement('link');link.rel='stylesheet';link.href='./modules/'+r+'/'+manifest.stylesheet;
+ link=document.createElement('link');link.rel='stylesheet';link.href=roomAsset(r,manifest.stylesheet);
  const styleReady=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=()=>reject(Error('Не загружен CSS '+r));});document.head.append(link);await styleReady;
  if(epoch!==token||host.state.activeScene!==r||!slot.isConnected){link.remove();return;}
  slot.replaceChildren();const initialMode=host.mode(r);let queued=false;

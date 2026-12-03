@@ -129,7 +129,7 @@ function refresh(force=false){
  else if(activeMount)activeMount.render(host.projection(scene));
  toolbar.replaceChildren(button('План',()=>navTo('map'),!host.state.started),button('Журнал',showJournal),button('Устав',showLaw),button('Папка документов',showFolder),button('Инвентарь',showInventory),button('СМ-01',()=>show('Сметанное дело',smForm())),button('Настройки',settings),button('Преподаватель',teacherPanel),soundToggle());
 }
-function soundToggle(){const b=button(audio.muted?'Включить звук':'Выключить звук',()=>{audio.setMute(!audio.muted);refresh()});b.setAttribute('aria-pressed',String(!audio.muted));return b}
+function soundToggle(){const b=button(audio.muted?'Включить звук':'Выключить звук',()=>{audio.setMute(!audio.muted);b.textContent=audio.muted?'Включить звук':'Выключить звук';b.setAttribute('aria-pressed',String(!audio.muted))});b.setAttribute('aria-pressed',String(!audio.muted));return b}
 document.addEventListener('click',()=>audio.gesture(),true);document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')audio.gesture()},true);document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.suspend()});window.addEventListener('pagehide',()=>audio.suspend());
 async function main(){try{
  [bank,schema,registry,story]=await Promise.all([get('./data/lesson.json'),get('./data/lesson.schema.json'),get('./data/actions.json'),get('./data/story.json')]);

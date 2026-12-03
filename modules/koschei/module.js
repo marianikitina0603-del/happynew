@@ -47,7 +47,7 @@ export function mount(root,config,savedState,api){
  function choose(giftId){if(dead||busy||p.sceneState?.pendingGiftId!==giftId)return;selected=giftId;feedback('Подарок выбран. Укажите витрину.');draw()}
  function drop(caseId,giftId=selected){
   if(dead||busy)return;const r=placement(config,p,giftId,caseId);
-  if(!r.ok){feedback(r.reason);draw();return}
+  if(!r.ok){api.sound?.('ui.action_wrong');feedback(r.reason);draw();return}
   setBusy(true);
   try{const outcome=api.commitAction(r.actionId,r.payload);if(outcome.ok||outcome.reason==='alreadyCommitted'){selected=null;feedback('Предмет учтён.');}else feedback('Действие не принято. Подарок остался в лотке.')}
   finally{if(!dead){setBusy(false);const next=current(config,p);if(next&&p.sceneState?.pendingGiftId) item.focus({preventScroll:true});else if(next)buttons.get(next.chestId)?.focus({preventScroll:true});}}

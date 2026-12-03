@@ -97,3 +97,13 @@ header h1{font-size:clamp(1.6rem,3.2vw,2.4rem)}
 
 /* Feedback for settings and teacher actions stays inside the relevant dialog. */
 .admin-feedback{margin:.5rem 0;color:#75421e;font-weight:600;line-height:1.35}
+
+/* One room title/progress line, owned by the production shell.
+   Standalone module demos retain their original headings. */
+.room-host .by-head,.room-host .au-head,.room-host .sv-head,.room-host .fb-head{display:none!important}
+.room-host .ko-module{display:flex;flex-direction:column}
+.room-host .ko-board{order:-1;border-radius:12px}
+.room-host .ko-panel{padding:.3rem .15rem 0;background:none;border:0;border-radius:0;font-size:.875rem;line-height:1.35}
+.room-host .ko-panel>h2,.room-host .ko-count{display:none!important}
+.room-host .ko-panel .ko-instruction,.room-host .ko-panel .ko-status{margin:.15rem 0;min-height:0}
+.room-host .ko-panel .ko-status:empty{display:none}

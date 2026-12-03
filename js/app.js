@@ -9,7 +9,7 @@ import {parseDialogue,portraitFor} from './dialogue.js';
 import {inventoryEntries} from './inventory.js';
 // Presentation release, independent of the lesson revision and saved progress.
 // Version the dynamic room entry and stylesheet together to avoid stale cached UI.
-const uiRevision=new URL(import.meta.url).searchParams.get('v')||'20261203-08';
+const uiRevision=new URL(import.meta.url).searchParams.get('v')||'20261203-09';
 function roomAsset(room,file){
  const url=new URL('../modules/'+room+'/'+file,import.meta.url);
  url.searchParams.set('v',uiRevision);
@@ -85,7 +85,10 @@ function autoDialogue(scene,token){
 
 function textList(lines){const div=el('div');for(const line of lines.flatMap(x=>x.split('\n')))div.append(el('p',line));return div}
 function list(lines){const ul=el('ul');for(const line of lines)ul.append(el('li',line));return ul}
-function sessionStatus(){const d=host.derived;status.textContent=`${host.state.pseudonym} · ${d.solved}/25 задач · ${d.commits}/25 действий · ${host.unsaved?'Изменения не сохранены':'Сохранено'}`}
+function sessionStatus(){const d=host.derived;
+ const room=host.state.activeScene,caption=app.querySelector('.room-host[data-room="'+room+'"] .room-caption-progress'),cfg=story.rooms.find(r=>r.id===room);
+ if(caption&&cfg)caption.textContent=cfg.hero+' · '+d.byRoom[room].length+'/5';
+ status.textContent=`${host.state.pseudonym} · ${d.solved}/25 задач · ${d.commits}/25 действий · ${host.unsaved?'Изменения не сохранены':'Сохранено'}`}
 function showLaw(){const r=host.state.activeScene, relevant={bayun:[1,11,12],auka:[3,4],solovey:[5],firebird:[6,7],koschei:[8,9],final:[10]}[r]??[];const ol=el('ol');story.law.forEach((v,i)=>ol.append(el('li',v,relevant.includes(i+1)?'relevant':'')));show('Лесной устав',ol,el('p','Служебная памятка: регистрация — открытие дела, проверка — проверка сведений, согласование — программа, учёт — список, разрешение — полномочия.'));ol.querySelector('.relevant')?.scrollIntoView({block:'nearest'})}
 function smForm(){const f=el('article',undefined,'paper');f.append(el('h3','СМ-01 · Заявление Баюна о сметане'));for(const r of story.rooms)f.append(el('p',host.derived.complete.includes(r.id)?'✓ '+r.mark:'— '+r.mark+' (отметки нет)'));if(host.state.finalActSigned)f.append(el('strong','Дело закрыто'));return f}
 function folder(){return list(story.rooms.map(r=>(host.derived.complete.includes(r.id)?'✓ ':'○ ')+r.reward))}
@@ -134,6 +137,7 @@ function map(){
 }
 function room(r){
  const cfg=story.rooms.find(x=>x.id===r),s=el('section',undefined,'room-host'),controls=el('div',undefined,'room-controls');
+ s.dataset.room=r;
  const caption=el('div',undefined,'room-caption');
  caption.append(el('h2',cfg.title),el('p',cfg.hero+' · '+host.derived.byRoom[r].length+'/5','room-caption-progress'));
  s.append(caption);

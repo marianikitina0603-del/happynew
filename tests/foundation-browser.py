@@ -152,6 +152,16 @@ def check_koschei_grounding(page):
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
  page.set_viewport_size(old)
  print('PASS Koschei sprite scale and floor anchor on desktop/mobile',flush=True)
+def check_room_panels(page,room):
+ stage={'bayun':'.by-stage','auka':'.au-stage','solovey':'.sv-stage','firebird':'.fb-stage','koschei':'.ko-board'}[room]
+ panel={'bayun':'.by-head','auka':'.au-head','solovey':'.sv-head','firebird':'.fb-head','koschei':'.ko-panel>h2'}[room]
+ expect(page.locator(stage)).to_be_visible()
+ expect(page.locator(panel)).to_be_hidden()
+ if room=='koschei':
+  expect(page.locator('.ko-count')).to_be_hidden()
+  expect(page.locator('.ko-instruction')).to_be_visible()
+  assert page.locator('.ko-panel').bounding_box()['y']>=page.locator(stage).bounding_box()['y']+page.locator(stage).bounding_box()['height']-1
+ print('PASS no duplicate room panels',room,flush=True)
 def run():
  with sync_playwright() as p:
   b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);expect(page.locator('#notice')).to_have_count(0);check_inventory(page,['key','rulebook']);btn(page,'Приступить к обязанностям').click();close_story(page)
@@ -166,6 +176,7 @@ def run():
    box=caption.bounding_box();slot=page.locator('#module-root').bounding_box()
    assert box and slot and box['height']<=48 and 0<=slot['y']-(box['y']+box['height'])<=12
    print('PASS compact room caption',r,flush=True)
+   check_room_panels(page,r)
    if r=='koschei':check_koschei_grounding(page)
    for i,t in enumerate(BANK['locations'][ri]['tasks'],1):
     n=f'{i:02}';a=REG['actions'][ri*5+i-1];pl=a['expectedPayload'];sel={'bayun':f'#{t["id"]} .by-open','auka':f'[data-task="{t["id"]}"]','solovey':f'[data-task="{t["id"]}"]','firebird':f'[data-task="{t["id"]}"]','koschei':f'#chest{n}'}[r];page.locator(sel).click();solve(page,t,i==1);page.wait_for_timeout(100)
@@ -221,7 +232,7 @@ def run():
      page.locator('.ko-item').tap()
      if i==1:page.locator('#case02').tap();assert len(state(page)['completedActions'])==20
      page.locator(f'#case{n}').press('Enter')
-    expect(page.locator('#status')).to_contain_text(f'{ri*5+i}/25 действий');assert len(state(page)['completedActions'])==ri*5+i;print('PASS DOM',r,n,flush=True)
+    expect(page.locator('#status')).to_contain_text(f'{ri*5+i}/25 действий');assert len(state(page)['completedActions'])==ri*5+i;expect(page.locator('.room-caption-progress')).to_have_text(STORY['rooms'][ri]['hero']+f' · {i}/5');print('PASS DOM',r,n,flush=True)
    close_story(page)
    check_inventory(page,['key','rulebook']+ROOMS[:ri+1]+(['gift_apple','gift_mirror','gift_tablecloth','gift_boots','gift_yarn'] if ri==4 else []),mobile=ri==4)
    if ri==4:

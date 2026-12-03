@@ -31,8 +31,11 @@
 .au-pending{stroke:#f6f7ee;stroke-dasharray:6 5}
 .au-objects{position:absolute;inset:0;pointer-events:none;z-index:3}
 .au-sign,.au-light{transform:translate(-50%,-50%)}
-.au-sign{width:15%;height:23%}
-.au-sign-text{position:absolute;left:50%;top:12%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(.55rem,1vw,.88rem);font-weight:700;background:#432b19;color:#fff4d8;border:1px solid #e6bc71;border-radius:4px;padding:.12rem .3rem}
+/* The approved square sign sprite has its wooden arrow face near (55%,35%).
+   Square wrapper keeps the lettering aligned with the actual image at every size. */
+.au-sign{width:13%;height:auto;aspect-ratio:1;container-type:inline-size}
+.au-sign-text{position:absolute;left:55%;top:35%;width:52%;transform:translate(-50%,-50%) rotate(-4deg);white-space:nowrap;text-align:center;font-size:12cqw;font-weight:800;line-height:1;color:#4b2514;text-shadow:0 .04em .04em #f7c37a;pointer-events:none}
+.au-sign.au-missing .au-sign-text{background:#bd8950;color:#302017;border:1px solid #e6bc71;border-radius:3px;padding:.2em;width:auto}
 .au-light{width:9%;height:16%;filter:drop-shadow(0 0 5px #ffb82b) drop-shadow(0 0 9px #ffd97b)}
 .au-light::after{content:'';position:absolute;inset:24% 24% 38%;background:radial-gradient(ellipse,#fff5bcaa,transparent 72%);pointer-events:none;mix-blend-mode:screen}
 .au-light .au-fallback{color:#ffd86f;text-shadow:0 0 5px #f7a737}
@@ -53,5 +56,5 @@
 .au-choices,.au-node-list{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
 .au-node-list button{font-size:.8rem;flex:1 1 28%}
 .au-live{margin:.75rem;min-height:1.5em;color:#ffe0a2;line-height:1.4}
-@media(max-width:720px){.au-board{left:3%;top:0;width:94%}.au-head{bottom:1%;padding:.25rem .4rem}.au-hero,.au-peek,.au-hint,.au-proud{z-index:1;opacity:.85}.au-node-label{max-width:70px}.au-progress{grid-template-columns:repeat(2,minmax(0,1fr))}.au-progress button:last-child{grid-column:span 2}.au-room .au-node{width:30px;height:30px}.au-sign-text{font-size:.55rem}.au-work{padding:.65rem}}
+@media(max-width:720px){.au-board{left:3%;top:0;width:94%}.au-head{bottom:1%;padding:.25rem .4rem}.au-hero,.au-peek,.au-hint,.au-proud{z-index:1;opacity:.85}.au-node-label{max-width:70px}.au-progress{grid-template-columns:repeat(2,minmax(0,1fr))}.au-progress button:last-child{grid-column:span 2}.au-room .au-node{width:30px;height:30px}.au-work{padding:.65rem}}
 @media(prefers-reduced-motion:reduce){.au-room *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

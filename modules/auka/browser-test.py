@@ -25,6 +25,17 @@ def sign(page, i):
 def count(page, n):
     for css in ("[data-edge]", "[data-sign-placed]", "[data-light]"):
         expect(page.locator(css)).to_have_count(n)
+    # All committed props survive; a finished route has no temporary markers.
+    if n == 5:
+        expect(page.locator('[data-node]:visible')).to_have_count(0)
+        expect(page.locator('[data-ref-node]:visible')).to_have_count(0)
+    for sign in page.locator('[data-sign-placed]').all():
+        label = sign.locator('.au-sign-text')
+        expect(label).to_be_visible()
+        if 'au-missing' not in (sign.get_attribute('class') or ''):
+            assert label.evaluate("(e)=>getComputedStyle(e).backgroundColor") == 'rgba(0, 0, 0, 0)'
+            assert label.evaluate("(e)=>{const a=e.getBoundingClientRect(),b=e.parentElement.getBoundingClientRect();return Math.abs((a.y+a.height/2-b.y)/b.height-.35)<.04}")
+
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, executable_path=os.environ.get("CHROMIUM_PATH") or None)
@@ -58,7 +69,12 @@ with sync_playwright() as p:
     expect(page.locator('[data-sign="sign01"]')).to_be_visible()
     sign(page,1)
     count(page,1)
+    expect(point(page,"P0")).to_be_hidden()
+    expect(point(page,"P1")).to_be_visible()
+    page.reload()
+    expect(point(page,"P0")).to_be_hidden()
     solve(page,2,"9")
+    expect(page.locator('[data-ref-node="P0"]')).to_be_hidden()
     # Actual pointer drag: screen coordinates only used to hit the ID targets.
     a=point(page,"P1").bounding_box()
     b=point(page,"P2").bounding_box()
@@ -98,6 +114,8 @@ with sync_playwright() as p:
     expect(page.locator('[data-task="auka-05"]')).to_be_disabled()
     page.locator("#repair").click()
     count(page,4)
+    expect(point(page,"P1")).to_be_visible()
+    expect(point(page,"P2")).to_be_visible()
     expect(page.locator('[data-task="auka-02"]')).to_be_disabled()
     pair(page,2,True)
     sign(page,2)

@@ -138,6 +138,14 @@ def run():
       page=restart(b,page);assert state(page)['sceneStates']['auka']['pendingTo']=='P1';print('PASS reopen selected route segment',flush=True)
      if i==1:page.locator(f'[data-sign]:not([data-sign={pl["signId"]}])').click();assert state(page)['taskStates'][t['id']]['status']=='solved'
      page.locator(f'[data-sign={pl["signId"]}]').click()
+     expect(page.locator(f'[data-node="{pl["from"]}"]')).to_be_hidden()
+     if i<5:
+      expect(page.locator(f'[data-node="{pl["to"]}"]')).to_be_visible()
+     else:
+      expect(page.locator('.au-node:visible')).to_have_count(0)
+     expect(page.locator('[data-sign-placed]')).to_have_count(i)
+     expect(page.locator('[data-light]')).to_have_count(i)
+     assert page.locator(f'[data-sign-placed="{pl["signId"]}"] .au-sign-text').evaluate("(e)=>getComputedStyle(e).backgroundColor")=='rgba(0, 0, 0, 0)'
     elif r=='solovey':
      if i==1:page.locator('.sv-option').first.click();assert page.locator(f'[data-action={a["actionId"]}]').is_disabled()
      page.locator(f'[data-setting={pl["settingId"]}]').click();

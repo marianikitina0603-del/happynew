@@ -1,0 +1,49 @@
+{
+  "id": "koschei",
+  "version": "1.4",
+  "entry": "module.js",
+  "stylesheet": "module.css",
+  "demo": "demo.html",
+  "rewardId": "inventory",
+  "tasks": [
+    "koschei-01",
+    "koschei-02",
+    "koschei-03",
+    "koschei-04",
+    "koschei-05"
+  ],
+  "actions": [
+    "case01",
+    "case02",
+    "case03",
+    "case04",
+    "case05"
+  ],
+  "assets": [
+    "assets/bg/koschei_room.webp",
+    "assets/characters/koschei_idle.webp",
+    "assets/props/koschei_chest_closed.webp",
+    "assets/props/koschei_chest_open.webp",
+    "assets/props/koschei_case.webp",
+    "assets/props/gift_apple.webp",
+    "assets/props/gift_mirror.webp",
+    "assets/props/gift_tablecloth.webp",
+    "assets/props/gift_boots.webp",
+    "assets/props/gift_yarn.webp"
+  ],
+  "demoDependencies": [
+    "modules/koschei/demo.js",
+    "modules/koschei/demo-host.js",
+    "modules/koschei/demo-lesson.json",
+    "js/tasks.js",
+    "js/host.js",
+    "js/storage.js",
+    "data/lesson.schema.json",
+    "data/actions.json"
+  ],
+  "tests": [
+    "modules/koschei/tests.mjs",
+    "modules/koschei/browser-test.py",
+    "modules/koschei/TESTS.md"
+  ]
+}

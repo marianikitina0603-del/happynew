@@ -43,3 +43,36 @@ header h1{font-size:clamp(1.6rem,3.2vw,2.4rem)}
 @media(min-width:1101px){#toolbar{position:sticky;top:.6rem;max-height:calc(100vh - 1.2rem);overflow:auto}}
 @media(max-width:1100px){.game-layout{grid-template-columns:minmax(0,1fr)}#toolbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.game-layout{padding:0 .6rem;gap:.6rem}#toolbar{grid-template-columns:repeat(2,minmax(0,1fr));padding:.45rem}header{padding:.5rem .6rem}}
+
+/* План: координаты привязаны к утверждённому фону 16:9. */
+.hut-map{position:relative;display:grid;gap:.45rem;min-width:0}
+.hut-map-stage.scene{display:block;aspect-ratio:16/9;min-height:0;padding:0;overflow:hidden;container-type:inline-size}
+.hut-map-stage .bg{object-fit:fill}
+.hut-map-stage:before{background:linear-gradient(0deg,#1d161555,transparent 65%)}
+.hut-map>h2{position:absolute;z-index:2;top:3%;left:2.5%;margin:0;color:#fff4d8;text-shadow:0 2px 6px #241b18;font-size:clamp(1.05rem,2.2vw,1.8rem);pointer-events:none}
+.hut-map-stage .room-grid{position:absolute;inset:0;display:block;z-index:1;pointer-events:none}
+.hut-map-stage .room-grid button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:var(--w,26%);min-height:44px;min-width:0;display:grid;gap:.2em;align-content:center;justify-items:center;text-align:center;padding:.5em .35em;border-radius:10px;background:#30251ee8;color:#fff4d8;box-shadow:0 2px 10px #160e0ca0;font-size:clamp(10px,1.65cqw,20px);line-height:1.2;overflow-wrap:normal;pointer-events:auto}
+.hut-map-stage .room-grid button[data-room=bayun]{--x:23%;--y:31%;--w:27%}
+.hut-map-stage .room-grid button[data-room=auka]{--x:23%;--y:70%;--w:30%}
+.hut-map-stage .room-grid button[data-room=solovey]{--x:50%;--y:29%;--w:23%}
+.hut-map-stage .room-grid button[data-room=firebird]{--x:80%;--y:31%;--w:27%}
+.hut-map-stage .room-grid button[data-room=koschei]{--x:79%;--y:70%;--w:30%}
+.map-room-title{font-weight:700;line-height:1.2}
+.map-room-state{font-size:.82em;line-height:1.15;color:#e5c27e}
+.hut-map-stage .room-grid button[data-state=доступна],.hut-map-stage .room-grid button[data-state=восстановление]{background:#365044f2;border-color:#e5c27e}
+.hut-map-stage .room-grid button[data-state=завершена]{background:#3b4b35e8}
+.hut-map-stage .room-grid button:disabled{opacity:1;background:#30251ec9;border-color:#9a8668;color:#e0d1b7}
+.hut-map-stage .room-grid button:disabled .map-room-state{color:#d6c6a9}
+.hut-map-stage .room-grid button:hover:not(:disabled){background:#526b52}
+.hut-map-stage>.items{position:absolute;left:44%;top:47%;width:12%;gap:0;justify-content:center;pointer-events:none}
+.hut-map-stage>.items .prop{width:50%;height:auto;aspect-ratio:1;object-fit:contain}
+.hut-map>.map-exit{position:absolute;z-index:2;left:2.5%;right:2.5%;bottom:3%;width:95%;min-height:44px}
+@media(max-width:650px){
+ .hut-map>h2{position:static;font-size:1.25rem}
+ .hut-map>.map-exit{position:static;width:100%}
+ .hut-map-stage.scene{aspect-ratio:16/9;min-height:0;overflow:hidden}
+ .hut-map-stage .room-grid button{font-size:clamp(10px,2.45cqw,14px);padding:.3em .2em;border-radius:6px;gap:.12em}
+ .hut-map-stage .room-grid button[data-room=bayun]{--w:29%}
+ .hut-map-stage .room-grid button[data-room=solovey]{--w:24%}
+ .hut-map-stage .room-grid button[data-room=firebird]{--w:29%}
+}

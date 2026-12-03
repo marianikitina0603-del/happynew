@@ -88,7 +88,25 @@ function navTo(s){const from=host.state.activeScene;const r=host.navigate(s);if(
 function makeScene(bg,title){const scene=el('section',undefined,'scene');scene.append(image(bg,'Фон: '+title,'bg'),el('h2',title));app.replaceChildren(scene);return scene}
 function decor(scene){const items=el('div',undefined,'items');for(const r of story.rooms.filter(x=>host.derived.complete.includes(x.id)))items.append(image(r.decor,r.title+' — украшение'));scene.append(items)}
 function intro(){const s=makeScene('assets/bg/intro_hut.webp','Вестибюль');const p=el('div',undefined,'panel');p.append(el('p','Нежить — тоже по очереди'),el('p',story.goal));const items=el('div',undefined,'items');for(const [path,label,fn] of [['letter','Письмо Яги',()=>showDialogue('Письмо Яги',story.intro,'intro')],['hut_key','Ключ',()=>show('Ключ',el('p','Ключ от внутренних дверей. Наружная дверь закрыта до утверждения дела.'))],['rulebook','Устав',showLaw]]){const b=button(label,fn);b.prepend(image('assets/props/'+path+'.webp',label));items.append(b)}p.append(items,button('Приступить к обязанностям',()=>{host.start();refresh(true)}),button('Выйти на поляну',()=>navTo('final'),!host.canExit()));s.append(p,image('assets/characters/bayun_idle.webp','Кот Баюн','hero'))}
-function map(){const s=makeScene('assets/bg/hut_plan.webp','План избушки');const grid=el('div',undefined,'room-grid');for(const [i,r] of story.rooms.entries()){const state=host.derived.complete.includes(r.id)?'завершена':host.available(r.id)?host.mode(r.id)==='repair'?'восстановление':'доступна':'закрыта';grid.append(button(`${i+1}. ${r.title} · ${state}`,()=>navTo(r.id),!host.available(r.id)))}s.append(grid);decor(s);s.append(button('Наружная дверь — праздничная поляна',()=>navTo('final'),!host.canExit()))}
+function map(){
+ const wrapper=el('section',undefined,'hut-map'),s=el('div',undefined,'scene hut-map-stage');
+ const heading=el('h2','План избушки');wrapper.append(heading,s);
+ s.append(image('assets/bg/hut_plan.webp','Фон: План избушки','bg'));
+ const grid=el('div',undefined,'room-grid');
+ for(const [i,r] of story.rooms.entries()){
+  const available=host.available(r.id);
+  const state=host.derived.complete.includes(r.id)?'завершена':available?host.mode(r.id)==='repair'?'восстановление':'доступна':'закрыта';
+  const b=button('',()=>navTo(r.id),!available);
+  b.dataset.room=r.id;
+  b.dataset.state=state;
+  b.setAttribute('aria-label',`${i+1}. ${r.title} · ${state}`);
+  b.append(el('span',`${i+1}. ${r.title}`,'map-room-title'),el('span',state,'map-room-state'));
+  grid.append(b);
+ }
+ s.append(grid);decor(s);
+ const exit=button('Наружная дверь — праздничная поляна',()=>navTo('final'),!host.canExit());
+ exit.classList.add('map-exit');wrapper.append(exit);app.replaceChildren(wrapper);
+}
 function room(r){
  const cfg=story.rooms.find(x=>x.id===r),s=el('section',undefined,'room-host'),controls=el('div',undefined,'room-controls');
  s.append(el('h2',cfg.title),el('p',cfg.hero+' · '+host.derived.byRoom[r].length+'/5'));

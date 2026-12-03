@@ -82,12 +82,37 @@ def check_navigation_layout(page):
  expect(page.locator('dialog')).not_to_be_visible()
  page.set_viewport_size({'width':1280,'height':1000})
  print('PASS compact header and responsive navigation',flush=True)
+def check_hut_map(page):
+ grid=page.locator('.hut-map-stage .room-grid')
+ expect(grid.locator('button')).to_have_count(5)
+ for width in (1280,390):
+  page.set_viewport_size({'width':width,'height':1000})
+  stage=page.locator('.hut-map-stage').bounding_box()
+  assert abs(stage['width']/stage['height']-16/9)<0.06
+  boxes={}
+  for room in ROOMS:
+   card=grid.locator(f'[data-room="{room}"]')
+   expect(card.locator('.map-room-title')).to_be_visible()
+   expect(card.locator('.map-room-state')).to_have_text('завершена' if room=='bayun' else 'доступна' if room=='auka' else 'закрыта')
+   assert card.is_disabled()==(room not in ('bayun','auka'))
+   box=card.bounding_box();assert box and box['height']>=44
+   boxes[room]=((box['x']+box['width']/2-stage['x'])/stage['width'],(box['y']+box['height']/2-stage['y'])/stage['height'])
+   assert box['x']>=stage['x'] and box['x']+box['width']<=stage['x']+stage['width']
+  assert boxes['bayun'][0]<boxes['solovey'][0]<boxes['firebird'][0]
+  assert boxes['bayun'][1]<boxes['auka'][1] and boxes['firebird'][1]<boxes['koschei'][1]
+  assert boxes['auka'][0]<.4 and boxes['koschei'][0]>.6
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  assert btn(page,'Наружная дверь — праздничная поляна').is_disabled()
+ page.set_viewport_size({'width':1280,'height':1000})
+ print('PASS hut map room positions, separate status, locks and mobile width',flush=True)
 def run():
  with sync_playwright() as p:
   b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);btn(page,'Приступить к обязанностям').click();close_story(page)
   for ri,r in enumerate(ROOMS):
    if ri:
-    btn(page,'План').click();page.locator('.room-grid button').nth(ri).click();close_story(page)
+    btn(page,'План').click()
+    if ri==1:check_hut_map(page)
+    page.locator('.room-grid button').nth(ri).click();close_story(page)
    for i,t in enumerate(BANK['locations'][ri]['tasks'],1):
     n=f'{i:02}';a=REG['actions'][ri*5+i-1];pl=a['expectedPayload'];sel={'bayun':f'#{t["id"]} .by-open','auka':f'[data-task="{t["id"]}"]','solovey':f'[data-task="{t["id"]}"]','firebird':f'[data-task="{t["id"]}"]','koschei':f'#chest{n}'}[r];page.locator(sel).click();solve(page,t,i==1);page.wait_for_timeout(100)
     if i==1:

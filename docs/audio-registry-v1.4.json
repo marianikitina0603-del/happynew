@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "specification": "v1.4 audio addendum",
   "date": "2026-12-03",
-  "status": "procedural runtime candidates; 8 local file candidates, no media in repository; dialogue excluded",
+  "status": "shared hearth and event FX; no background melody; 12 former background entries excluded; dialogue excluded",
   "baseCommit": "24d74e1071c80c67458461e34689b5d35d54d7a8",
   "canonicalMusicPresetId": "newYearOriginal",
   "counts": {
@@ -876,18 +876,13 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet winter wind filtered through closed timber door, fireplace in distance. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "ambient.bayun",
       "path": "assets/audio/ambient/bayun.mp3",
       "alternatePath": "assets/audio/ambient/bayun.ogg",
-      "event": "office active",
+      "event": "single continuous hearth in vestibule, plan and all five rooms; never outdoors",
       "description": "Cozy stove crackle and barely audible room tone; no ticking, voices or melody",
       "seconds": 45,
       "loop": true,
@@ -910,11 +905,12 @@
         "listeningApproval": "not performed"
       },
       "runtime": {
-        "kind": "procedural candidate",
+        "kind": "procedural candidate shared indoor hearth",
         "module": "js/soundscape.js",
         "fileExported": false,
         "listeningApproval": "not performed"
-      }
+      },
+      "productionUse": "active shared indoor loop"
     },
     {
       "id": "ambient.auka",
@@ -928,12 +924,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft wind outside frosted window and subtle miniature enchanted woodland room tone. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "ambient.solovey",
@@ -947,12 +938,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Very quiet dampened wood and felt room tone, no musical notes or whistles. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "ambient.firebird",
@@ -966,12 +952,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle hearth and subtle airy warm room tone, no distinct bell notes. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "ambient.koschei",
@@ -985,12 +966,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet wood room tone, gentle distant air, no clinking foreground effects. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "ambient.final",
@@ -1004,12 +980,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle outdoor winter wind through fir trees, occasional soft snow movement, no music or crowd. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "music.intro",
@@ -1023,12 +994,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Sparse mysterious winter version of the shared theme, gusli, celesta, breathy wooden flute. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "music.bayun",
@@ -1042,12 +1008,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Playful dignified secretary version of shared theme, pizzicato strings, gusli and soft bass. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "music.auka",
@@ -1061,12 +1022,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Light nimble woodland variation of the shared theme, wooden flute and balalaika. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "music.solovey",
@@ -1079,7 +1035,8 @@
       "bus": "music",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Very sparse instrumental variation with plucked strings, leave space for the five-part apparatus. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Very sparse instrumental variation with plucked strings, leave space for the five-part apparatus. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "music.firebird",
@@ -1093,12 +1050,7 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Airy lyrical variation, celesta, gusli and soft strings, luminous but understated. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "music.koschei",
@@ -1112,18 +1064,13 @@
       "source": "file",
       "status": "planned",
       "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Dignified humorous chamber arrangement, low strings, plucked folk instruments, no ominous horror. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
-      "runtime": {
-        "kind": "procedural candidate",
-        "module": "js/soundscape.js",
-        "fileExported": false,
-        "listeningApproval": "not performed"
-      }
+      "productionUse": "disabled by author: one indoor hearth, no background melody"
     },
     {
       "id": "music.final",
       "path": "assets/audio/music/final.mp3",
       "alternatePath": "assets/audio/music/final.ogg",
-      "event": "signed final act; same canonical five channels",
+      "event": "explicit final music inspection only; no background or post-act replay",
       "description": "Full festive original chamber arrangement based on the exact five canonical Solovey parts, no replacement of the actual score",
       "seconds": 19.2,
       "loop": true,
@@ -1150,7 +1097,8 @@
         "module": "modules/solovey/music.js",
         "fileExported": false,
         "listeningApproval": "not performed"
-      }
+      },
+      "productionUse": "inspection of Solovey's canonical score only"
     },
     {
       "id": "solovey.stem_trumpet",
@@ -1563,5 +1511,12 @@
       }
     }
   ],
-  "dialogueVoiceover": false
+  "dialogueVoiceover": false,
+  "productionAudioPolicy": {
+    "indoorBackground": "ambient.bayun",
+    "outdoorBackground": null,
+    "backgroundMusic": false,
+    "score": "Solovey explicit playback and required final music inspection only",
+    "disabledBackgroundEntries": 12
+  }
 }

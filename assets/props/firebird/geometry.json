@@ -1,0 +1,134 @@
+{
+  "source": "assets/props/firebird_star_master.webp",
+  "size": [
+    1254,
+    1254
+  ],
+  "layers": [
+    {
+      "id": "center",
+      "asset": "assets/props/firebird/center.webp",
+      "pixelBounds": [
+        465,
+        494,
+        789,
+        818
+      ],
+      "bbox": [
+        0.3708133971291866,
+        0.3939393939393939,
+        0.2583732057416268,
+        0.2583732057416268
+      ],
+      "anchor": [
+        0.5,
+        0.523
+      ]
+    },
+    {
+      "id": "ray01",
+      "asset": "assets/props/firebird/ray01.webp",
+      "pixelBounds": [
+        222,
+        33,
+        1033,
+        525
+      ],
+      "bbox": [
+        0.17703349282296652,
+        0.02631578947368421,
+        0.6467304625199362,
+        0.3923444976076555
+      ],
+      "anchor": [
+        0.5,
+        0.23
+      ],
+      "targetId": "slot01"
+    },
+    {
+      "id": "ray02",
+      "asset": "assets/props/firebird/ray02.webp",
+      "pixelBounds": [
+        748,
+        57,
+        1240,
+        828
+      ],
+      "bbox": [
+        0.5964912280701754,
+        0.045454545454545456,
+        0.3923444976076555,
+        0.6148325358851675
+      ],
+      "anchor": [
+        0.79,
+        0.445
+      ],
+      "targetId": "slot02"
+    },
+    {
+      "id": "ray03",
+      "asset": "assets/props/firebird/ray03.webp",
+      "pixelBounds": [
+        627,
+        706,
+        1224,
+        1254
+      ],
+      "bbox": [
+        0.5,
+        0.5629984051036683,
+        0.47607655502392343,
+        0.4370015948963317
+      ],
+      "anchor": [
+        0.7,
+        0.79
+      ],
+      "targetId": "slot03"
+    },
+    {
+      "id": "ray04",
+      "asset": "assets/props/firebird/ray04.webp",
+      "pixelBounds": [
+        0,
+        706,
+        627,
+        1254
+      ],
+      "bbox": [
+        0.0,
+        0.5629984051036683,
+        0.5,
+        0.4370015948963317
+      ],
+      "anchor": [
+        0.3,
+        0.79
+      ],
+      "targetId": "slot04"
+    },
+    {
+      "id": "ray05",
+      "asset": "assets/props/firebird/ray05.webp",
+      "pixelBounds": [
+        0,
+        55,
+        526,
+        812
+      ],
+      "bbox": [
+        0.0,
+        0.043859649122807015,
+        0.4194577352472089,
+        0.6036682615629984
+      ],
+      "anchor": [
+        0.21,
+        0.445
+      ],
+      "targetId": "slot05"
+    }
+  ]
+}

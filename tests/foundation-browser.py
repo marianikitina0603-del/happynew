@@ -66,9 +66,25 @@ def solve(page,t,wrong=False):
  btn(page,'Проверить').click();expect(page.locator('dialog')).not_to_be_visible()
 def drag(page,source,target):
  source.scroll_into_view_if_needed();target.scroll_into_view_if_needed();a=source.bounding_box();b=target.bounding_box();assert a and b;page.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2);page.mouse.down();page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2,steps=12);page.mouse.up()
+def check_navigation_layout(page):
+ expect(page.locator('header h1')).to_have_text('Яга в отпуске')
+ expect(page.locator('header small')).to_have_count(0)
+ expect(page.locator('#toolbar button')).to_have_count(8)
+ main=page.locator('#app').bounding_box();nav=page.locator('#toolbar').bounding_box()
+ assert main and nav and nav['x']>=main['x']+main['width']-1
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ page.set_viewport_size({'width':390,'height':844})
+ main=page.locator('#app').bounding_box();nav=page.locator('#toolbar').bounding_box()
+ assert main and nav and nav['y']>=main['y']+main['height']-1
+ assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ page.locator('#toolbar').get_by_role('button',name='Устав',exact=True).click()
+ expect(page.locator('dialog')).to_be_visible();page.keyboard.press('Escape')
+ expect(page.locator('dialog')).not_to_be_visible()
+ page.set_viewport_size({'width':1280,'height':1000})
+ print('PASS compact header and responsive navigation',flush=True)
 def run():
  with sync_playwright() as p:
-  b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);btn(page,'Приступить к обязанностям').click();close_story(page)
+  b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);btn(page,'Приступить к обязанностям').click();close_story(page)
   for ri,r in enumerate(ROOMS):
    if ri:
     btn(page,'План').click();page.locator('.room-grid button').nth(ri).click();close_story(page)

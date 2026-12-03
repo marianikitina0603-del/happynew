@@ -42,6 +42,14 @@ def state(page):
  d=page.evaluate('readDisk()')['disk'];ss=[json.loads(v) for k,v in d.items() if k.startswith('happynew:grade6-common-fractions-60:1:1:')];return ss[-1]
 def solve(page,t,wrong=False):
  expect(page.locator('#modal-title')).to_contain_text(t['id']);form=page.locator('#modal-body form');typ=t['type']
+ if t['id']=='bayun-02':
+  f=form.locator('.math-statement .math-fraction');expect(f).to_have_count(1);expect(f.locator('.math-numerator')).to_have_text('4 × 5');expect(f.locator('.math-denominator')).to_have_text('15 × 6');assert f.locator('.math-numerator').bounding_box()['y'] < f.locator('.math-denominator').bounding_box()['y'];btn(page,'Показать решение').click();expect(form.locator('[role=status] .math-fraction')).to_have_count(3);print('PASS stacked fractions in task and solution',flush=True)
+ if t['id']=='bayun-03':
+  btn(page,'Подсказка').click();btn(page,'Подсказка').click();expect(form.locator('[role=status] .math-fraction')).to_have_count(2)
+ if t['id']=='solovey-02':
+  expect(form.locator('.math-statement .math-whole')).to_have_text('6')
+ if t['id']=='firebird-01':
+  expect(form.locator('.math-choice-key .math-fraction')).to_have_count(3);form.locator('select').first.select_option('a');expect(form.locator('.math-choice-preview .math-numerator').first).to_have_text('5');print('PASS stacked choice fractions',flush=True)
  if typ=='singleChoice':
   if wrong:
    form.locator(f'input[type=radio]:not([value="{t["answer"]}"])').first.check();btn(page,'Проверить').click();expect(page.locator('dialog')).to_be_visible()

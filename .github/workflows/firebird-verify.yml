@@ -31,6 +31,7 @@ jobs:
           python modules/firebird/split-star.py
           cat assets/props/firebird/geometry.json
           ls -lh assets/props/firebird/*.webp
+          python modules/firebird/alpha-audit.py
       - name: Run JS module and Host regressions
         run: |
           node modules/firebird/tests.mjs

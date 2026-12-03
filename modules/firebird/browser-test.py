@@ -9,6 +9,8 @@ with sync_playwright() as p:
     page.locator('[data-task="firebird-01"]').wait_for()
     page.wait_for_function("document.querySelector('.fb-diagnostic')?.textContent !== 'Загрузка графики…'")
     assert 'Слои исходной звезды совпали' in page.locator('.fb-diagnostic').inner_text()
+    print('Browser graphics:', page.locator('.fb-diagnostic').inner_text())
+    assert '6/6' in page.locator('.fb-diagnostic').inner_text()
     def task(i,answer):
         page.locator(f'[data-task="firebird-0{i}"]').click()
         page.locator('#answer').fill(str(answer))
@@ -28,11 +30,16 @@ with sync_playwright() as p:
     page.locator('[data-slot=slot01]').focus()
     page.keyboard.press('Enter')
     assert '1 / 5' in page.locator('.fb-count').inner_text()
+    assert page.locator('.fb-strong').count()==0
     page.reload()
     assert '1 / 5' in page.locator('.fb-count').inner_text()
     for i,answer in enumerate([12,5,3,72],2):
         task(i,answer)
         if i==2:
+            page.get_by_role('button',name='Выбрать луч',exact=True).click()
+            page.locator('[data-slot=slot01]').click()
+            assert '1 / 5' in page.locator('.fb-count').inner_text()
+            assert page.locator('.fb-piece').is_visible()
             # Drag the ray's measured anchor from tray to board (same normalized frame).
             preview=page.locator('.fb-preview').bounding_box()
             board=page.locator('.fb-board').bounding_box()
@@ -49,6 +56,9 @@ with sync_playwright() as p:
             page.locator(f'[data-slot=slot0{i}]').click()
     assert '5 / 5' in page.locator('.fb-count').inner_text()
     assert 'Сертификат новогодней звезды' in page.locator('#demo-result').inner_text()
+    assert page.locator('.fb-master').is_visible()
+    assert page.locator('.fb-master').get_attribute('src').endswith('/assets/props/firebird_star_master.webp')
+    assert page.locator('.fb-ray:visible').count()==0
     page.reload()
     assert '5 / 5' in page.locator('.fb-count').inner_text()
     page.on('dialog',lambda d:d.accept())
@@ -57,5 +67,32 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Выбрать луч',exact=True).click()
     page.locator('[data-slot=slot02]').click()
     assert '5 / 5' in page.locator('.fb-count').inner_text()
+    # Missing one derived asset: preserve original geometry, use exactly one runtime PNG.
+    fallback=browser.new_page(viewport={'width':360,'height':800},reduced_motion='reduce')
+    fallback.route('**/assets/props/firebird/ray02.webp',lambda route:route.abort())
+    fallback.goto(URL)
+    fallback.wait_for_function("document.querySelector('.fb-diagnostic')?.textContent !== 'Загрузка графики…' && !!document.querySelector('.fb-diagnostic')")
+    print('One missing WebP:',fallback.locator('.fb-diagnostic').inner_text())
+    assert '5/6' in fallback.locator('.fb-diagnostic').inner_text()
+    assert fallback.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert fallback.locator('.fb-count').inner_text().startswith('0 / 5')
+    fallback.close()
+    # Master, background, character and glow unavailable: schematic is usable, no extra task.
+    missing=browser.new_page(viewport={'width':360,'height':800},reduced_motion='reduce',has_touch=True)
+    for pattern in ['**/assets/props/firebird_star_master.webp','**/assets/bg/firebird_room.webp','**/assets/characters/firebird_idle.webp','**/assets/fx/firebird_star_glow.webp']:
+        missing.route(pattern,lambda route:route.abort())
+    missing.goto(URL)
+    missing.wait_for_function("document.querySelector('.fb-diagnostic')?.textContent.includes('условная схема')")
+    assert missing.locator('.fb-center-fallback').is_visible()
+    for i,answer in enumerate([5,12,5,3,72],1):
+        missing.locator(f'[data-task="firebird-0{i}"]').click()
+        missing.locator('#answer').fill(str(answer))
+        missing.get_by_role('button',name='Проверить',exact=True).click()
+        missing.get_by_role('button',name='Выбрать луч',exact=True).click()
+        missing.locator('.fb-alt button').nth(i).click()
+    assert '5 / 5' in missing.locator('.fb-count').inner_text()
+    assert missing.locator('.fb-ray:visible').count()==5
+    assert not missing.locator('.fb-master').is_visible()
+    assert missing.locator('[data-task]').count()==5
     browser.close()
-print('PASS browser: wrong answer, touch, hints, resize, keyboard, reload, repair')
+print('PASS browser: six real WebP, wrong answer, occupied slot, touch, hints, resize, keyboard, mouse drag, reload, repair, missing assets and narrow layout')

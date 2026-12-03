@@ -9,7 +9,7 @@ import {parseDialogue,portraitFor} from './dialogue.js';
 import {inventoryEntries} from './inventory.js';
 // Presentation release, independent of the lesson revision and saved progress.
 // Version the dynamic room entry and stylesheet together to avoid stale cached UI.
-const uiRevision=new URL(import.meta.url).searchParams.get('v')||'20261203-07';
+const uiRevision=new URL(import.meta.url).searchParams.get('v')||'20261203-08';
 function roomAsset(room,file){
  const url=new URL('../modules/'+room+'/'+file,import.meta.url);
  url.searchParams.set('v',uiRevision);

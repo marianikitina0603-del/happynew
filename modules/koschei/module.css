@@ -2,3 +2,10 @@
 
 /* Preserve the 16:9 field on narrow screens; keep labels readable and tray inside its cell. */
 .ko-module .ko-item{min-height:0}.ko-module .ko-chest,.ko-module .ko-case{min-height:0}@media(max-width:600px){.ko-chest>.ko-art,.ko-case>.ko-case-art{bottom:42%}.ko-chest-label,.ko-case-label{min-height:42%;font-size:clamp(9px,2.4cqw,14px);padding:2px 1px}.ko-case .ko-gift-art{bottom:43%;inset-inline:11%}.ko-tray-label{max-width:34%;line-height:1.05}.ko-module .ko-item{max-width:66%;padding:1px 3px!important}}
+
+/* Koschei's approved square sprite has wide transparent side margins.
+   Size the actual square, not a narrow object-fit box; anchor the boots on the floor. */
+.ko-hero{left:-6.2%;top:auto;bottom:16%;width:35%;height:auto;aspect-ratio:1;isolation:isolate}
+.ko-hero>img{object-position:center bottom}
+.ko-hero:before{content:'';position:absolute;left:36%;bottom:-.5%;width:32%;height:4%;z-index:-1;background:radial-gradient(ellipse,#28170c99 0%,#28170c55 36%,transparent 73%);pointer-events:none}
+@media(max-width:600px){.ko-hero{left:-4.6%;width:26%;bottom:16%}}

@@ -135,6 +135,23 @@ def check_ui_revision(page,room):
  assert css.evaluate("(e)=>new URL(e.href).searchParams.get('v')")==revision
  page.wait_for_function("""([room,revision])=>performance.getEntriesByType('resource').some(e=>{const u=new URL(e.name);return u.pathname.endsWith('/modules/'+room+'/module.js')&&u.searchParams.get('v')===revision})""",arg=[room,revision])
  print('PASS versioned room JS and CSS',room,revision,flush=True)
+def check_koschei_grounding(page):
+ old=page.viewport_size
+ for width in (1280,390):
+  page.set_viewport_size({'width':width,'height':1000})
+  hero=page.locator('.ko-hero img')
+  expect(hero).to_be_visible()
+  expect(hero).to_have_js_property('complete',True)
+  assert hero.evaluate("(e)=>e.naturalWidth>0 && Math.abs(e.naturalWidth/e.naturalHeight-1)<.01")
+  board=page.locator('.ko-board').bounding_box();sprite=hero.bounding_box()
+  assert board and sprite
+  assert abs(sprite['width']/sprite['height']-1)<.04
+  assert abs((sprite['y']+sprite['height']-board['y'])/board['height']-.84)<.015
+  assert sprite['height']/board['height']>(.60 if width==1280 else .44)
+  assert page.locator('.ko-chest').count()==5 and page.locator('.ko-case').count()==5
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ page.set_viewport_size(old)
+ print('PASS Koschei sprite scale and floor anchor on desktop/mobile',flush=True)
 def run():
  with sync_playwright() as p:
   b=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}),args=['--no-sandbox']);page=launch_page(b);expect(page.locator('#status')).to_contain_text('0/25');close_story(page);check_navigation_layout(page);expect(page.locator('#notice')).to_have_count(0);check_inventory(page,['key','rulebook']);btn(page,'Приступить к обязанностям').click();close_story(page)
@@ -149,6 +166,7 @@ def run():
    box=caption.bounding_box();slot=page.locator('#module-root').bounding_box()
    assert box and slot and box['height']<=48 and 0<=slot['y']-(box['y']+box['height'])<=12
    print('PASS compact room caption',r,flush=True)
+   if r=='koschei':check_koschei_grounding(page)
    for i,t in enumerate(BANK['locations'][ri]['tasks'],1):
     n=f'{i:02}';a=REG['actions'][ri*5+i-1];pl=a['expectedPayload'];sel={'bayun':f'#{t["id"]} .by-open','auka':f'[data-task="{t["id"]}"]','solovey':f'[data-task="{t["id"]}"]','firebird':f'[data-task="{t["id"]}"]','koschei':f'#chest{n}'}[r];page.locator(sel).click();solve(page,t,i==1);page.wait_for_timeout(100)
     if i==1:

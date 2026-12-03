@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import{Host,ROOMS,CHECKS}from '../js/host.js';import{Storage,TeacherGate,verifyBank,keyFor}from '../js/storage.js';import{bankHash,canonical,validateLesson,checkAnswer}from '../js/tasks.js';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));const bank=read('dev/lesson.json'),schema=read('data/lesson.schema.json'),registry=read('data/actions.json');const hash=await bankHash(bank);const actions=registry.actions;const copy=structuredClone;const tasks=b=>b.locations.flatMap(l=>l.tasks);
 class Disk{m=new Map();fail=false;get length(){return this.m.size}key(i){return [...this.m.keys()][i]}getItem(k){return this.m.get(k)??null}setItem(k,v){if(this.fail)throw Error('quota');this.m.set(k,v)}removeItem(k){this.m.delete(k)}}
-async function make({b=bank,snapshot,disk=new Disk(),pin=false}={}){const storage=new Storage(disk),teacher=new TeacherGate(disk,'pin');if(pin&&!teacher.configured)await teacher.setup('2468');const h=new Host({bank:b,schema,registry,hash:await bankHash(b),storage,teacher,snapshot});return {h,disk,storage,teacher}}
+async function make({b=bank,snapshot,disk=new Disk(),pin=false,config={}}={}){const storage=new Storage(disk),teacher=new TeacherGate(disk,'pin');if(pin&&!teacher.configured)await teacher.setup('2468');const h=new Host({bank:b,schema,registry,hash:await bankHash(b),storage,teacher,snapshot,config});return {h,disk,storage,teacher}}
 function solve(h,a){const t=h.tasks.find(t=>t.id===a.taskId);return h.submit(a.roomId,a.taskId,t.answer)}
 function doAction(h,a){assert.equal(solve(h,a).status,'correct');assert.equal(h.commit(a.roomId,a.actionId,a.expectedPayload).ok,true)}
 function complete(h){h.start();for(const r of ROOMS){assert(h.navigate(r).ok);for(const a of actions.filter(a=>a.roomId===r))doAction(h,a)}assert(h.approve().ok);assert(h.navigate('final').ok);for(const c of CHECKS)assert(h.inspect(c).ok);assert(h.sign().ok)}
@@ -18,3 +18,26 @@ test('session isolation, import new UUID, reject wrong hash/revision, replace co
 test('teacher: PIN, pending reload, import repeat, recover unchanged, return to revision',async()=>{const b=copy(bank),t=b.locations[0].tasks[0];delete t.answer;Object.assign(t,{type:'teacherReview',rubric:opts});const {h,disk}=await make({b,pin:true});h.start();assert.equal(h.submit('bayun',t.id,'Доказательство').status,'pendingTeacher');let x=(await make({b,disk,snapshot:h.state})).h;assert.equal(x.state.taskStates[t.id].status,'pendingTeacher');assert(!(await x.review(t.id,'0000',true)).ok);assert(!(x.commit('bayun','doc01',actions[0].expectedPayload)).ok);assert((await x.review(t.id,'2468',true,'ok')).ok);assert(x.commit('bayun','doc01',actions[0].expectedPayload).ok);const exp=x.export();assert(!exp.taskStates[t.id].confirmation);assert(x.import(exp).ok);assert.equal(x.derived.commits,0);assert.equal(x.state.taskStates[t.id].status,'pendingTeacher');assert((await x.review(t.id,'2468',true)).ok);assert.equal(x.derived.commits,1);assert(x.import(exp).ok);assert((await x.review(t.id,'2468',false,'доработать')).ok);assert.equal(x.state.taskStates[t.id].status,'ready');assert.equal(x.submit('bayun',t.id,'Новое решение').status,'pendingTeacher');assert((await x.review(t.id,'2468',true)).ok);assert.equal(x.derived.commits,0);assert(x.commit('bayun','doc01',actions[0].expectedPayload).ok)});
 test('dev bank cannot import into preview; stale module scope and arbitrary patches denied',async()=>{const {h}=await make();h.start();const api=h.bind('bayun',{request:async()=>({status:'cancelled'}),feedback(){},render(){}});assert(!api.saveSceneState({approvedCase:true}).ok);h.navigate('map');assert.equal(api.commitAction('doc01',actions[0].expectedPayload).reason,'inactive');const p=read('data/lesson.json'),x=(await make({b:p})).h;assert(!x.import(h.export()).ok)});
 test('only approved scene patches; affected inspection invalidates independently',async()=>{const {h}=await make();h.start();const patches=[{fieldId:'field01'},{pendingFrom:'P0',pendingTo:'P1',pendingSignId:'sign01'},{pendingSettingId:'melody'},{selectedRayId:'ray01',placementErrors:2},{openedChestId:'chest01',pendingGiftId:'gift_apple'}];for(const [i,r] of ROOMS.entries()){h.navigate(r);const aa=actions.filter(a=>a.roomId===r);assert(!h.patch(r,patches[i]).ok);solve(h,aa[0]);assert(h.patch(r,patches[i]).ok);assert(!h.patch(r,{commits:5}).ok);assert.deepEqual(h.projection(r).sceneState,patches[i]);assert(h.commit(r,aa[0].actionId,aa[0].expectedPayload).ok);assert.deepEqual(h.projection(r).sceneState,{});for(const a of aa.slice(1))doAction(h,a)}h.approve();h.navigate('final');for(const c of CHECKS)h.inspect(c);h.sign();for(const [i,id] of ['edge01','channel01','ray01','case01'].entries()){const raw=copy(h.state);raw.completedActions[id].payload={};const x=(await make({snapshot:raw})).h;assert.deepEqual(x.derived.repair,[id]);assert.deepEqual(x.derived.checks,CHECKS.filter((_,j)=>j!==i))}});
+
+// Технические режимы: ни импорт, ни повторное открытие, ни API не выдают зачёт.
+test('preview and dev gate reject commits, imported progress and reopening simulated sessions',async()=>{
+ const preview=read('data/lesson.json'),a=actions[0];
+ const {h:p}=await make({b:preview});p.start();
+ assert.equal(solve(p,a).status,'cancelled');
+ assert.equal(p.commit('bayun',a.actionId,a.expectedPayload).reason,'preview');
+ assert(!p.canExit());assert(!p.approve().ok);assert(!p.navigate('auka').ok);
+ const {h:d,disk}=await make({config:{allowProgress:false,allowTasks:true}});d.start();
+ assert.equal(solve(d,a).status,'correct');assert.equal(d.derived.solved,1);
+ const api=d.bind('bayun',{request:async()=>({status:'cancelled'}),feedback(){},render(){}});
+ const before=d.state;assert.equal(api.commitAction(a.actionId,a.expectedPayload).reason,'preview');
+ assert.deepEqual(d.state,before);assert.equal(d.derived.commits,0);assert(!d.navigate('final').ok);
+ const reload=(await make({disk,snapshot:d.state,config:{allowProgress:false,allowTasks:true}})).h;
+ assert.equal(reload.derived.solved,1);assert.equal(reload.derived.commits,0);
+ const {h:sim}=await make();complete(sim);
+ const raw=sim.export(),prev=d.state;assert(!d.import(raw).ok);assert.deepEqual(d.state,prev);
+ await assert.rejects(make({snapshot:raw,config:{allowProgress:false,allowTasks:true}}),/Технический режим не принимает зачёт/);
+ const {h:fakePreview}=await make({b:preview,config:{allowProgress:true,allowTasks:true}});complete(fakePreview);
+ const fake=fakePreview.export();assert(!p.import(fake).ok);
+ await assert.rejects(make({b:preview,snapshot:fake}),/Технический режим не принимает зачёт/);
+ const empty=(await make({b:preview,snapshot:p.state})).h;assert.equal(empty.derived.commits,0);assert(!empty.canExit());
+});

@@ -1,0 +1,82 @@
+{
+  "id": "firebird",
+  "version": "1.4",
+  "entry": "module.js",
+  "stylesheet": "module.css",
+  "demo": "demo.html",
+  "rewardId": "starCertificate",
+  "starMasterAsset": "assets/props/firebird_star_master.webp",
+  "tasks": [
+    "firebird-01",
+    "firebird-02",
+    "firebird-03",
+    "firebird-04",
+    "firebird-05"
+  ],
+  "actions": [
+    "ray01",
+    "ray02",
+    "ray03",
+    "ray04",
+    "ray05"
+  ],
+  "assets": [
+    "assets/bg/firebird_room.webp",
+    "assets/characters/firebird_idle.webp",
+    "assets/props/firebird_star_master.webp",
+    "assets/fx/firebird_star_glow.webp"
+  ],
+  "derivedAssets": {
+    "mode": "runtime-lossless-PNG-from-master; optional offline WebP export",
+    "expected": [
+      "assets/props/firebird/center.webp",
+      "assets/props/firebird/ray01.webp",
+      "assets/props/firebird/ray02.webp",
+      "assets/props/firebird/ray03.webp",
+      "assets/props/firebird/ray04.webp",
+      "assets/props/firebird/ray05.webp"
+    ],
+    "center": [
+      0.5,
+      0.523
+    ],
+    "radius": 0.129,
+    "anchors": [
+      [
+        0.5,
+        0.23
+      ],
+      [
+        0.79,
+        0.445
+      ],
+      [
+        0.7,
+        0.79
+      ],
+      [
+        0.3,
+        0.79
+      ],
+      [
+        0.21,
+        0.445
+      ]
+    ],
+    "boundingBoxes": "measured from source alpha at runtime; normalized x,y,width,height"
+  },
+  "demoDependencies": [
+    "modules/firebird/demo.js",
+    "modules/firebird/demo-host.js",
+    "modules/firebird/demo-lesson.json",
+    "js/tasks.js",
+    "data/lesson.schema.json",
+    "data/actions.json"
+  ],
+  "tests": [
+    "modules/firebird/tests.mjs",
+    "modules/firebird/browser-test.py",
+    "modules/firebird/TESTS.md",
+    "modules/firebird/split-star.py"
+  ]
+}

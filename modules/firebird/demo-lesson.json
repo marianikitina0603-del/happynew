@@ -1,0 +1,343 @@
+{
+  "projectId": "happynew-demo",
+  "schemaVersion": 1,
+  "lessonId": "firebird-demo",
+  "lessonRevision": 1,
+  "title": "Световая мастерская — демонстрационный банк v1.4",
+  "grade": 6,
+  "topic": "Повторение математики",
+  "level": "базовый",
+  "durationMinutes": 60,
+  "locations": [
+    {
+      "id": "bayun",
+      "tasks": [
+        {
+          "id": "bayun-01",
+          "actionId": "doc01",
+          "statement": "В первом пакете приглашений 4 списка по 6 гостей. Сколько гостей в этом пакете?",
+          "type": "integer",
+          "answer": "24",
+          "hint1": "Умножь число списков на число гостей.",
+          "hint2": "4 × 6",
+          "solution": "4 × 6 = 24",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк",
+          "fieldLabel": "Число гостей первого пакета"
+        },
+        {
+          "id": "bayun-02",
+          "actionId": "doc02",
+          "statement": "Из 30 приглашений отправили 2/5. Сколько отправили?",
+          "type": "integer",
+          "answer": "12",
+          "hint1": "Найди одну пятую от 30.",
+          "hint2": "30 : 5 × 2",
+          "solution": "30 : 5 × 2 = 12",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк",
+          "fieldLabel": "Число отправленных приглашений"
+        },
+        {
+          "id": "bayun-03",
+          "actionId": "doc03",
+          "statement": "Три выступления по 15 минут и два перерыва по 5 минут. Сколько минут займёт программа?",
+          "type": "integer",
+          "answer": "55",
+          "hint1": "Отдельно посчитай выступления и перерывы.",
+          "hint2": "3 × 15 + 2 × 5",
+          "solution": "45 + 10 = 55",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк",
+          "fieldLabel": "Длительность программы (мин)"
+        },
+        {
+          "id": "bayun-04",
+          "actionId": "doc04",
+          "statement": "В сводном списке всех 40 гостей (включая первый пакет) 25% — бессмертные. Сколько бессмертных?",
+          "type": "integer",
+          "answer": "10",
+          "hint1": "25% — четверть.",
+          "hint2": "40 : 4",
+          "solution": "40 : 4 = 10",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк",
+          "fieldLabel": "Число бессмертных гостей"
+        },
+        {
+          "id": "bayun-05",
+          "actionId": "doc05",
+          "statement": "Всего нужно 5 комплектов по 3 листа. Уже готовы 9 листов. Сколько осталось?",
+          "type": "integer",
+          "answer": "6",
+          "hint1": "Сначала найди общее число листов.",
+          "hint2": "5 × 3 − 9",
+          "solution": "15 − 9 = 6",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк",
+          "fieldLabel": "Осталось листов"
+        }
+      ]
+    },
+    {
+      "id": "auka",
+      "tasks": [
+        {
+          "id": "auka-01",
+          "actionId": "edge01",
+          "statement": "Первая тропа 0,8 км, вторая 1,2 км. Найдите общую длину.",
+          "type": "integer",
+          "answer": "2",
+          "hint1": "Сложи длины.",
+          "hint2": "0,8 + 1,2",
+          "solution": "0,8 + 1,2 = 2",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "auka-02",
+          "actionId": "edge02",
+          "statement": "Из 24 указателей 3/8 поставили в ельнике. Сколько?",
+          "type": "integer",
+          "answer": "9",
+          "hint1": "Найди одну восьмую.",
+          "hint2": "24 : 8 × 3",
+          "solution": "24 : 8 × 3 = 9",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "auka-03",
+          "actionId": "edge03",
+          "statement": "Мостик 6 м, ширина 1,5 м. Найдите площадь настила в м².",
+          "type": "integer",
+          "answer": "9",
+          "hint1": "Площадь — произведение сторон.",
+          "hint2": "6 × 1,5",
+          "solution": "6 × 1,5 = 9",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "auka-04",
+          "actionId": "edge04",
+          "statement": "Путь через перекрёсток 2,4 км. Прошли 1,65 км. Сколько км осталось?",
+          "type": "decimal",
+          "answer": "0,75",
+          "hint1": "Вычти пройденный путь.",
+          "hint2": "2,40 − 1,65",
+          "solution": "2,40 − 1,65 = 0,75",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "auka-05",
+          "actionId": "edge05",
+          "statement": "Гости идут 3 км за 45 минут. Скорость в км/ч?",
+          "type": "integer",
+          "answer": "4",
+          "hint1": "Переведи минуты в часы.",
+          "hint2": "3 : 0,75",
+          "solution": "3 : 0,75 = 4",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        }
+      ]
+    },
+    {
+      "id": "solovey",
+      "tasks": [
+        {
+          "id": "solovey-01",
+          "actionId": "channel01",
+          "statement": "Длина трубы 1,5 м. Удлинили на 0,4 м. Новая длина?",
+          "type": "decimal",
+          "answer": "1,9",
+          "hint1": "Сложи длины.",
+          "hint2": "1,5 + 0,4",
+          "solution": "1,5 + 0,4 = 1,9",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "solovey-02",
+          "actionId": "channel02",
+          "statement": "Из 20 колокольчиков 35% серебряные. Сколько?",
+          "type": "integer",
+          "answer": "7",
+          "hint1": "35% = 0,35.",
+          "hint2": "20 × 0,35",
+          "solution": "20 × 0,35 = 7",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "solovey-03",
+          "actionId": "channel03",
+          "statement": "Масса колокола 12 кг. Крепление весит 1/4 его массы. Масса крепления?",
+          "type": "integer",
+          "answer": "3",
+          "hint1": "Найди четверть.",
+          "hint2": "12 : 4",
+          "solution": "12 : 4 = 3",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "solovey-04",
+          "actionId": "channel04",
+          "statement": "За 8 тактов сделано по 4 удара. Сколько ударов?",
+          "type": "integer",
+          "answer": "32",
+          "hint1": "Умножь.",
+          "hint2": "8 × 4",
+          "solution": "8 × 4 = 32",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "solovey-05",
+          "actionId": "channel05",
+          "statement": "Решите уравнение 3x + 5 = 26.",
+          "type": "integer",
+          "answer": "7",
+          "hint1": "Вычти 5 из обеих частей.",
+          "hint2": "3x = 21",
+          "solution": "x = 21 : 3 = 7",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        }
+      ]
+    },
+    {
+      "id": "firebird",
+      "tasks": [
+        {
+          "id": "firebird-01",
+          "actionId": "ray01",
+          "statement": "Из 15 перьев для украшения выбрали 1/3. Сколько?",
+          "type": "integer",
+          "answer": "5",
+          "hint1": "Найди треть.",
+          "hint2": "15 : 3",
+          "solution": "15 : 3 = 5",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "firebird-02",
+          "actionId": "ray02",
+          "statement": "Кристалл стоит 80 монет. Скидка 15%. Размер скидки?",
+          "type": "integer",
+          "answer": "12",
+          "hint1": "15% = 0,15.",
+          "hint2": "80 × 0,15",
+          "solution": "80 × 0,15 = 12",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "firebird-03",
+          "actionId": "ray03",
+          "statement": "Температура была −8 °C, увеличилась на 13 °C. Какой стала?",
+          "type": "integer",
+          "answer": "5",
+          "hint1": "Прибавь 13.",
+          "hint2": "−8 + 13",
+          "solution": "−8 + 13 = 5",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "firebird-04",
+          "actionId": "ray04",
+          "statement": "Луч 18 см, крепление составляет 1/6 его длины. Длина крепления?",
+          "type": "integer",
+          "answer": "3",
+          "hint1": "Найди шестую часть.",
+          "hint2": "18 : 6",
+          "solution": "18 : 6 = 3",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "firebird-05",
+          "actionId": "ray05",
+          "statement": "Пять равных секторов вокруг центра. Сколько градусов в одном секторе?",
+          "type": "integer",
+          "answer": "72",
+          "hint1": "Полный угол 360°.",
+          "hint2": "360 : 5",
+          "solution": "360 : 5 = 72",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        }
+      ]
+    },
+    {
+      "id": "koschei",
+      "tasks": [
+        {
+          "id": "koschei-01",
+          "actionId": "case01",
+          "statement": "Стоимость яблока 60 монет. 1/5 стоимости — упаковка. Сколько монет?",
+          "type": "integer",
+          "answer": "12",
+          "hint1": "Найди пятую часть.",
+          "hint2": "60 : 5",
+          "solution": "60 : 5 = 12",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "koschei-02",
+          "actionId": "case02",
+          "statement": "Зеркало стоило 120 монет, цену уменьшили на 25%. Новая цена?",
+          "type": "integer",
+          "answer": "90",
+          "hint1": "Новая цена — 75% старой.",
+          "hint2": "120 × 0,75",
+          "solution": "120 × 0,75 = 90",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "koschei-03",
+          "actionId": "case03",
+          "statement": "Скатерть 2,5 м на 1,2 м. Найдите площадь в м².",
+          "type": "integer",
+          "answer": "3",
+          "hint1": "Умножь стороны.",
+          "hint2": "2,5 × 1,2",
+          "solution": "2,5 × 1,2 = 3",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "koschei-04",
+          "actionId": "case04",
+          "statement": "Сапоги преодолели 18 км за 1,5 ч. Скорость в км/ч?",
+          "type": "integer",
+          "answer": "12",
+          "hint1": "Раздели путь на время.",
+          "hint2": "18 : 1,5",
+          "solution": "18 : 1,5 = 12",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        },
+        {
+          "id": "koschei-05",
+          "actionId": "case05",
+          "statement": "Было 42 м нити. Израсходовали 2/7. Сколько метров осталось?",
+          "type": "integer",
+          "answer": "30",
+          "hint1": "Осталось 5/7.",
+          "hint2": "42 : 7 × 5",
+          "solution": "42 : 7 × 5 = 30",
+          "estimatedMinutes": 1,
+          "source": "Документация v1.4, демонстрационный банк"
+        }
+      ]
+    }
+  ]
+}

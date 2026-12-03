@@ -13,8 +13,8 @@ function sprite(src,alt,cls='fi-sprite'){const x=make('img',cls);x.alt=alt;x.dra
 function loaded(img){return new Promise((resolve,reject)=>{if(img.complete){img.naturalWidth?resolve():reject(Error('Не загружен ресурс: '+img.getAttribute('src')));return}const ok=()=>{img.removeEventListener('error',bad);resolve()};const bad=()=>{img.removeEventListener('load',ok);reject(Error('Не загружен ресурс: '+img.getAttribute('src')))};img.addEventListener('load',ok,{once:true});img.addEventListener('error',bad,{once:true})})}
 function delay(ms,signal){return new Promise((resolve,reject)=>{if(signal.aborted)return reject(Error('Осмотр прерван'));const end=()=>{clearTimeout(timer);signal.removeEventListener('abort',cancel);resolve()};const cancel=()=>{clearTimeout(timer);reject(Error('Осмотр прерван'))};const timer=setTimeout(end,ms);signal.addEventListener('abort',cancel,{once:true})})}
 function visualFrame(signal){return new Promise((resolve,reject)=>{if(signal.aborted)return reject(Error('Осмотр прерван'));let id2;const cancel=()=>{cancelAnimationFrame(id);if(id2!==undefined)cancelAnimationFrame(id2);reject(Error('Осмотр прерван'))};const id=requestAnimationFrame(()=>{id2=requestAnimationFrame(()=>{signal.removeEventListener('abort',cancel);resolve()})});signal.addEventListener('abort',cancel,{once:true})})}
-export function renderFinal(root,{host,story,registry,muted,refresh,goMap,message,dialogue,certificate}){
- const ctrl=new AbortController(),signal=ctrl.signal,music=createMusic();let busy=false,disposed=false;
+export function renderFinal(root,{host,story,registry,muted,createScore=createMusic,sound=()=>{},refresh,goMap,message,dialogue,certificate}){
+ const ctrl=new AbortController(),signal=ctrl.signal,music=createScore();let busy=false,disposed=false;
  const scene=make('section','fi-page');root.replaceChildren(scene);const heading=make('h2','', 'Новогодняя инспекция');scene.append(heading);
  const stage=make('div','fi-stage');const bg=sprite('assets/bg/final_clearing.webp','Праздничная поляна','fi-bg');stage.append(bg);scene.append(stage);
  const live=make('p','fi-live','Выберите объект для осмотра.');live.setAttribute('role','status');live.setAttribute('aria-live','polite');
@@ -41,12 +41,12 @@ export function renderFinal(root,{host,story,registry,muted,refresh,goMap,messag
    if(k==='gifts'){for(const [i,n] of giftNodes.entries()){n.classList.add('fi-on');live.textContent=`Опись: ${i+1}/5 · ${giftNames[n.dataset.gift]}`;await visualFrame(signal);await delay(short?100:300,signal)}}
    if(document.hidden||document.querySelector('dialog[open]'))throw Error('Осмотр прерван: вернитесь к поляне и повторите.');
    if(!canInspect(k)||keyOf(k)!==before)throw Error('Результат изменился. Повторите проверку.');
-   const result=host.inspect(k);if(!result.ok)throw Error('Ведомство не подтвердило осмотр');message(host.unsaved?'Осмотр выполнен. Изменения не сохранены.':story.inspection[CHECKS.indexOf(k)][1]);refresh(true);
+   const already=host.derived.checks.includes(k);const result=host.inspect(k);if(!result.ok)throw Error('Ведомство не подтвердило осмотр');message(host.unsaved?'Осмотр выполнен. Изменения не сохранены.':story.inspection[CHECKS.indexOf(k)][1]);refresh(true);if(!already&&k!=='music')sound('finale.'+k+'_check');
   }catch(e){if(!signal.aborted){live.textContent=String(e.message);message('Осмотр не зачтён: '+e.message);if(!host.canExit())goMap()}}
   finally{music.stop();busy=false;if(!disposed)updateButtons()}
  }
  for(const k of CHECKS)buttons[k]=add(labels[k]+(d.checks.includes(k)?' ✓':''),()=>void inspect(k),d.checks.includes(k));
- const sign=add('Подписать итоговый акт',()=>{if(host.sign().ok){refresh(true);dialogue(true)}},d.checks.length!==4||host.state.finalActSigned);
+ const sign=add('Подписать итоговый акт',()=>{if(!host.state.finalActSigned&&host.sign().ok){refresh(true);sound('ui.seal_final','finale.celebration');dialogue(true)}},d.checks.length!==4||host.state.finalActSigned);
  const talk=add('Диалог',()=>dialogue(host.state.finalActSigned));const map=add('К плану',goMap);
  if(host.state.finalActSigned){stage.classList.add('fi-festive');scene.append(make('p','fi-act','Веселиться разрешается. Дополнительному согласованию не подлежит. Праздничное настроение присутствует.'),make('p','fi-act','Министерство закрыто. Чудеса происходят без предварительной записи'));add('Музыка праздника',()=>{music.setChannels(host.derived.results.solovey.activeChannels);music.setMute(muted());if(!music.muted)void music.play();else message('Звук отключён. Праздник продолжается.')});add('Почётный мастер новогодних чудес',()=>{music.stop();certificate()})}
  // Full labels stay readable outside the scaled image (especially at 390px). No extra tasks or clicks.

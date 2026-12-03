@@ -14,8 +14,8 @@ export function notesForBeat(beat,channels){
  if(q===0||q===2)for(const n of ch.slice(1))put('resonator',n,'sine',.014,.95);
  return out;
 }
-export function createMusic({Context=globalThis.AudioContext??globalThis.webkitAudioContext,onStatus=()=>{},clock=globalThis}={}){
- let ctx=null,bus=null,limiter=null,timer=null,next=0,beat=0,channels=[],muted=true,playing=false,starting=false,disposed=false,token=0;
+export function createMusic({Context=globalThis.AudioContext??globalThis.webkitAudioContext,onStatus=()=>{},clock=globalThis,volume=.65}={}){
+ let level=Math.min(1,Math.max(0,Number.isFinite(volume)?volume:.65));let ctx=null,bus=null,limiter=null,timer=null,next=0,beat=0,channels=[],muted=true,playing=false,starting=false,disposed=false,token=0;
  const nodes=new Set();
  const report=s=>onStatus(s);
  function silence(){
@@ -47,7 +47,7 @@ export function createMusic({Context=globalThis.AudioContext??globalThis.webkitA
   stop();const own=token;starting=true;report('Подготовка звука…');
   try{
    if(!Context)throw Error('Web Audio');
-   if(!ctx){ctx=new Context();bus=ctx.createGain();bus.gain.value=.65;limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.knee.value=0;limiter.ratio.value=20;limiter.attack.value=.003;limiter.release.value=.15;bus.connect(limiter);limiter.connect(ctx.destination);}
+   if(!ctx){ctx=new Context();bus=ctx.createGain();bus.gain.value=level;limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.knee.value=0;limiter.ratio.value=20;limiter.attack.value=.003;limiter.release.value=.15;bus.connect(limiter);limiter.connect(ctx.destination);}
    await ctx.resume();
    if(disposed||muted||own!==token)return false;
    if(ctx.state!=='running')throw Error('AudioContext suspended');
@@ -56,5 +56,6 @@ export function createMusic({Context=globalThis.AudioContext??globalThis.webkitA
   }catch{if(own===token&&!disposed){stop();report('Аудио недоступно; настройки сохранены');}return false;}
  }
  function destroy(){if(disposed)return;disposed=true;stop();try{bus?.disconnect();limiter?.disconnect();const closing=ctx?.close();closing?.catch(()=>{});}catch{}ctx=null;bus=null;limiter=null;}
- return {play,stop,setMute,setChannels,destroy,get muted(){return muted;},get playing(){return playing;},get starting(){return starting;}};
+ function setVolume(v){if(!Number.isFinite(v))return;level=Math.min(1,Math.max(0,v));if(bus){try{bus.gain.setTargetAtTime(level,ctx.currentTime,.065)}catch{bus.gain.value=level}}}
+ return {play,stop,setMute,setChannels,setVolume,destroy,get muted(){return muted;},get playing(){return playing;},get starting(){return starting;}};
 }

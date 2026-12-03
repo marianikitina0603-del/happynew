@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "specification": "v1.4 audio addendum",
   "date": "2026-12-03",
-  "status": "8 local candidates; 74 planned; no media in repository; dialogue voiceover excluded by author",
+  "status": "procedural runtime candidates; 8 local file candidates, no media in repository; dialogue excluded",
   "baseCommit": "24d74e1071c80c67458461e34689b5d35d54d7a8",
   "canonicalMusicPresetId": "newYearOriginal",
   "counts": {
@@ -43,6 +43,12 @@
         "origin": "Original procedural synthesis",
         "technicalDecode": "PASS",
         "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
       }
     },
     {
@@ -69,6 +75,12 @@
         "sha256": "27918932c7a650c37c99fa9d70282bced3f2090d40db195b3c5a346fbd426668",
         "origin": "Original procedural synthesis",
         "technicalDecode": "PASS",
+        "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
         "listeningApproval": "not performed"
       }
     },
@@ -97,6 +109,12 @@
         "origin": "Original procedural synthesis",
         "technicalDecode": "PASS",
         "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
       }
     },
     {
@@ -124,6 +142,12 @@
         "origin": "Original procedural synthesis",
         "technicalDecode": "PASS",
         "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
       }
     },
     {
@@ -137,7 +161,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Tiny ascending warm crystal glimmer. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.55 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Tiny ascending warm crystal glimmer. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.55 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ui.document",
@@ -150,7 +180,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Parchment slides into leather folder with a small brass chime. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Parchment slides into leather folder with a small brass chime. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ui.room_complete",
@@ -163,7 +199,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short original folk chamber fanfare, three warm notes, small bells, restrained. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short original folk chamber fanfare, three warm notes, small bells, restrained. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ui.door_unlock",
@@ -176,7 +218,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Brass key turns in old wooden door lock, gentle hinge creak. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Brass key turns in old wooden door lock, gentle hinge creak. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ui.sm01",
@@ -189,7 +237,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Paper rustle and tiny contented feline purr, comic understatement. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Paper rustle and tiny contented feline purr, comic understatement. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ui.seal_final",
@@ -202,7 +256,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Deep satisfying wooden stamp on parchment, followed by warm original consonant chord. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.2 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Deep satisfying wooden stamp on parchment, followed by warm original consonant chord. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.2 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ui.cancel",
@@ -215,7 +275,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft parchment fold, not an error signal. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft parchment fold, not an error signal. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ui.action_wrong",
@@ -228,7 +294,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet hollow wooden tap, neutral and non-punitive. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet hollow wooden tap, neutral and non-punitive. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "bayun.paper",
@@ -255,6 +327,12 @@
         "origin": "Original procedural synthesis",
         "technicalDecode": "PASS",
         "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
       }
     },
     {
@@ -268,7 +346,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quill scratches briefly across parchment. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quill scratches briefly across parchment. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "bayun.stamp",
@@ -295,6 +379,12 @@
         "origin": "Original procedural synthesis",
         "technicalDecode": "PASS",
         "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
       }
     },
     {
@@ -308,7 +398,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Leather folder closing over paper, brass clasp. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Leather folder closing over paper, brass clasp. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "bayun.clock_tick",
@@ -360,7 +456,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small brass map pin taps the model base. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.25 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small brass map pin taps the model base. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.25 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "auka.route",
@@ -373,7 +475,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Brief magical path drawing sound, warm ascending wood and airy sparkle. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Brief magical path drawing sound, warm ascending wood and airy sparkle. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "auka.sign",
@@ -386,7 +494,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Tiny carved wooden sign post seating into tabletop model. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.35 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Tiny carved wooden sign post seating into tabletop model. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.35 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "auka.lantern",
@@ -399,7 +513,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small warm lantern lights with gentle bell. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small warm lantern lights with gentle bell. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "auka.garland",
@@ -412,7 +532,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft series of three tiny festive light chimes. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.8 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft series of three tiny festive light chimes. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.8 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.whistle_test",
@@ -438,7 +564,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Mechanical brass lever clicks into detent. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.35 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Mechanical brass lever clicks into detent. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.35 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.hat_wobble",
@@ -451,7 +583,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet fabric wobble and paper flutter; no loud whistle. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet fabric wobble and paper flutter; no loud whistle. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.indicator",
@@ -464,7 +602,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft single warm crystal ping. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft single warm crystal ping. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.console",
@@ -477,7 +621,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small brass switch contact, wood resonance. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.25 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small brass switch contact, wood resonance. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.25 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.bells_decor",
@@ -490,7 +640,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Three small brass bells sway softly. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.8 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Three small brass bells sway softly. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.8 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "firebird.wing",
@@ -516,7 +672,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Warm airy golden shimmer. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.7 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Warm airy golden shimmer. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.7 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "firebird.ray_pick",
@@ -529,7 +691,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Delicate crystal pickup tick. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Delicate crystal pickup tick. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "firebird.ray_snap",
@@ -542,7 +710,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Single clean golden crystal chime, no harsh treble. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Single clean golden crystal chime, no harsh treble. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "firebird.star_complete",
@@ -555,7 +729,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Original gentle ascending five-note sparkle into warm sustained chord. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Original gentle ascending five-note sparkle into warm sustained chord. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "firebird.lamps",
@@ -581,7 +761,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small heavy brass keys gently jingle. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Small heavy brass keys gently jingle. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "koschei.lock",
@@ -594,7 +780,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Antique lock turns and clicks. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Antique lock turns and clicks. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "koschei.chest_open",
@@ -607,7 +799,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short mellow creak of hinged wooden chest lid. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short mellow creak of hinged wooden chest lid. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.65 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "koschei.gift_reveal",
@@ -620,7 +818,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Warm magical sparkle, not a reward fanfare. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.7 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Warm magical sparkle, not a reward fanfare. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.7 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "koschei.case_place",
@@ -633,7 +837,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft padded gift lands on wooden display stand, gentle confirmation. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.55 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft padded gift lands on wooden display stand, gentle confirmation. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.55 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "koschei.contract",
@@ -646,7 +856,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Paper contract rustle and brief quill stroke. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.75 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Paper contract rustle and brief quill stroke. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.75 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ambient.intro",
@@ -659,7 +875,13 @@
       "bus": "ambient",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet winter wind filtered through closed timber door, fireplace in distance. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet winter wind filtered through closed timber door, fireplace in distance. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ambient.bayun",
@@ -686,6 +908,12 @@
         "origin": "Original procedural synthesis",
         "technicalDecode": "PASS",
         "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
       }
     },
     {
@@ -699,7 +927,13 @@
       "bus": "ambient",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft wind outside frosted window and subtle miniature enchanted woodland room tone. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft wind outside frosted window and subtle miniature enchanted woodland room tone. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ambient.solovey",
@@ -712,7 +946,13 @@
       "bus": "ambient",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Very quiet dampened wood and felt room tone, no musical notes or whistles. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Very quiet dampened wood and felt room tone, no musical notes or whistles. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ambient.firebird",
@@ -725,7 +965,13 @@
       "bus": "ambient",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle hearth and subtle airy warm room tone, no distinct bell notes. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle hearth and subtle airy warm room tone, no distinct bell notes. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ambient.koschei",
@@ -738,7 +984,13 @@
       "bus": "ambient",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet wood room tone, gentle distant air, no clinking foreground effects. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Quiet wood room tone, gentle distant air, no clinking foreground effects. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "ambient.final",
@@ -751,7 +1003,13 @@
       "bus": "ambient",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle outdoor winter wind through fir trees, occasional soft snow movement, no music or crowd. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original seamless ambience loop for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle outdoor winter wind through fir trees, occasional soft snow movement, no music or crowd. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. Seamless loop, no abrupt endpoints. Duration target 45 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "music.intro",
@@ -764,7 +1022,13 @@
       "bus": "music",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Sparse mysterious winter version of the shared theme, gusli, celesta, breathy wooden flute. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Sparse mysterious winter version of the shared theme, gusli, celesta, breathy wooden flute. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "music.bayun",
@@ -777,7 +1041,13 @@
       "bus": "music",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Playful dignified secretary version of shared theme, pizzicato strings, gusli and soft bass. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Playful dignified secretary version of shared theme, pizzicato strings, gusli and soft bass. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "music.auka",
@@ -790,7 +1060,13 @@
       "bus": "music",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Light nimble woodland variation of the shared theme, wooden flute and balalaika. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Light nimble woodland variation of the shared theme, wooden flute and balalaika. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "music.solovey",
@@ -816,7 +1092,13 @@
       "bus": "music",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Airy lyrical variation, celesta, gusli and soft strings, luminous but understated. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Airy lyrical variation, celesta, gusli and soft strings, luminous but understated. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "music.koschei",
@@ -829,7 +1111,13 @@
       "bus": "music",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Dignified humorous chamber arrangement, low strings, plucked folk instruments, no ominous horror. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding."
+      "prompt": "Create one original instrumental music cue for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Dignified humorous chamber arrangement, low strings, plucked folk instruments, no ominous horror. Use supplied canonical melody reference from modules/solovey/music.js, newYearOriginal, C major, 4/4, 100 BPM; no recognizable existing songs, no vocals. Do not substitute for the five-part score. Seamless loop, no abrupt endpoints. Duration target 38.4 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean stereo WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "music.final",
@@ -856,6 +1144,12 @@
         "origin": "Procedural reference from existing notesForBeat; approximate oscillator timbre",
         "technicalDecode": "PASS",
         "listeningApproval": "not performed"
+      },
+      "runtime": {
+        "kind": "existing canonical Web Audio",
+        "module": "modules/solovey/music.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
       }
     },
     {
@@ -869,7 +1163,13 @@
       "bus": "music",
       "source": "canonical-stem",
       "status": "planned",
-      "prompt": "Render only the main melodic part, mellow brass from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available."
+      "prompt": "Render only the main melodic part, mellow brass from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available.",
+      "runtime": {
+        "kind": "existing canonical Web Audio",
+        "module": "modules/solovey/music.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.stem_smallbells",
@@ -882,7 +1182,13 @@
       "bus": "music",
       "source": "canonical-stem",
       "status": "planned",
-      "prompt": "Render only the high notes, small bells from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available."
+      "prompt": "Render only the high notes, small bells from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available.",
+      "runtime": {
+        "kind": "existing canonical Web Audio",
+        "module": "modules/solovey/music.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.stem_bigbell",
@@ -895,7 +1201,13 @@
       "bus": "music",
       "source": "canonical-stem",
       "status": "planned",
-      "prompt": "Render only the bass accents, soft bronze bell from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available."
+      "prompt": "Render only the bass accents, soft bronze bell from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available.",
+      "runtime": {
+        "kind": "existing canonical Web Audio",
+        "module": "modules/solovey/music.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.stem_drum",
@@ -908,7 +1220,13 @@
       "bus": "music",
       "source": "canonical-stem",
       "status": "planned",
-      "prompt": "Render only the wooden percussion rhythm from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available."
+      "prompt": "Render only the wooden percussion rhythm from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available.",
+      "runtime": {
+        "kind": "existing canonical Web Audio",
+        "module": "modules/solovey/music.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "solovey.stem_resonator",
@@ -921,7 +1239,13 @@
       "bus": "music",
       "source": "canonical-stem",
       "status": "planned",
-      "prompt": "Render only the crystal harmony, soft sustained tones from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available."
+      "prompt": "Render only the crystal harmony, soft sustained tones from the existing original score modules/solovey/music.js (MUSIC_PRESET_ID newYearOriginal, notesForBeat). Preserve every MIDI note, rhythm and 32-beat length (19.2 seconds, 100 BPM, 4/4, C major), aligned to sample zero. Do not compose or improvise; use supplied MIDI or Web Audio render. No voice, no extra instruments, dry clean source, loop seamlessly; WAV 48 kHz. Keep the approved existing part if no new rendering is available.",
+      "runtime": {
+        "kind": "existing canonical Web Audio",
+        "module": "modules/solovey/music.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "bayun.reaction_purr",
@@ -934,7 +1258,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short contented natural cat purr, close and soft. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.1 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short contented natural cat purr, close and soft. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.1 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "bayun.reaction_meow",
@@ -1129,7 +1459,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Old timber door opens into winter air, soft hinge. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Old timber door opens into winter air, soft hinge. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "finale.snow_steps",
@@ -1142,7 +1478,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Three gentle footsteps crunching fresh snow. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Three gentle footsteps crunching fresh snow. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.3 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "finale.route_check",
@@ -1155,7 +1497,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Five small warm lantern chimes in sequence. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.2 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Five small warm lantern chimes in sequence. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.2 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "finale.star_check",
@@ -1168,7 +1516,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft luminous crystal flourish. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Soft luminous crystal flourish. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "finale.gifts_check",
@@ -1181,7 +1535,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle gift wrapping rustle and warm bell. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Gentle gift wrapping rustle and warm bell. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 0.9 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     },
     {
       "id": "finale.celebration",
@@ -1194,7 +1554,13 @@
       "bus": "effects",
       "source": "file",
       "status": "planned",
-      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short restrained festive bells and joyful nonverbal ambience, no music melody. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding."
+      "prompt": "Create one original isolated sound effect for a premium cozy stylized Slavic winter fairy-tale educational game, carved wood, brass, parchment, warm hearth, festive but calm. Short restrained festive bells and joyful nonverbal ambience, no music melody. No music unless a short described tonal accent, no intelligible speech, no modern electronic alerts. One clean event, natural decay, no long silence. Duration target 1.6 seconds. No sudden loud peaks, horror, distortion, clipping or background noise. Export clean mono WAV 48 kHz master for later encoding.",
+      "runtime": {
+        "kind": "procedural candidate",
+        "module": "js/soundscape.js",
+        "fileExported": false,
+        "listeningApproval": "not performed"
+      }
     }
   ],
   "dialogueVoiceover": false
